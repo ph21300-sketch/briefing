@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="770" viewBox="0 0 940 770" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif">
+<rect width="940" height="770" fill="#f2f4f7"/>
+<rect width="940" height="64" fill="#fff"/>
+<rect x="30" y="14" width="880" height="36" rx="18" fill="#f1f3f5" stroke="#ddd"/>
+<circle cx="54" cy="32" r="8" fill="none" stroke="#888" stroke-width="2.5"/><line x1="60" y1="38" x2="66" y2="44" stroke="#888" stroke-width="2.5"/>
+<text x="76" y="37" font-size="14" fill="#555">물로켓 준비물 ④ 공구 · 안전용품</text>
+<text x="30" y="100" font-size="22" font-weight="800" fill="#111">④ 공구 · 안전용품</text>
+<text x="30" y="126" font-size="12.5" fill="#888">※ 직접 그린 쇼핑 화면 예시입니다. 실제 스크린샷이 아니며, 가격은 2026년 12월 무렵 대략적인 시세(배송비 별도)라서 달라질 수 있어요.</text>
+<g transform="translate(30,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="15" y="58" width="60" height="14" rx="6" fill="#d33"/><rect x="75" y="61" width="30" height="8" fill="#aaa"/>
+<path d="M105 63 L122 65 L105 67 Z" fill="#666"/><path d="M15 65 C0 70 5 100 25 105" stroke="#222" stroke-width="3" fill="none"/>
+<circle cx="90" cy="100" r="12" fill="#e5c07b" stroke="#b28a3a"/></g>
+<rect x="178" y="16" width="44" height="22" rx="11" fill="#346aff"/>
+<text x="200.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">쿠팡</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">납땜 인두 세트 (온도조절)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">인두 + 실납 + 거치대 (없을 때만)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">15,000~25,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1세트</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">온도조절 납땜인두 세트</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#35</text>
+</g>
+<g transform="translate(480,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="25" y="30" width="10" height="70" rx="4" fill="#222"/><rect x="42" y="36" width="10" height="70" rx="4" fill="#e33"/><rect x="59" y="42" width="10" height="70" rx="4" fill="#26d"/><rect x="76" y="48" width="10" height="70" rx="4" fill="#2a2"/><rect x="93" y="54" width="10" height="70" rx="4" fill="#e90"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">수축 튜브 세트</text>
+<text x="178" y="84" font-size="12.5" fill="#666">납땜 부위 절연</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~3,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1세트</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">heat shrink tube kit</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#36</text>
+</g>
+<g transform="translate(30,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="15" y="58" width="70" height="16" rx="3" fill="#f2c200"/><path d="M85 58 L122 62 L85 74 Z" fill="#ccc" stroke="#888"/>
+<rect x="30" y="54" width="10" height="5" fill="#333"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">커터칼 + 가위</text>
+<text x="178" y="84" font-size="12.5" fill="#666">병·골판지 자르기</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개씩</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">커터칼</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#37</text>
+</g>
+<g transform="translate(480,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><path d="M25 45 L85 45 L85 70 L60 70 L55 110 L35 110 L40 70 L25 70 Z" fill="#f08c00"/>
+<rect x="85" y="52" width="14" height="12" fill="#333"/><rect x="99" y="56" width="22" height="4" fill="#999"/>
+<rect x="33" y="96" width="26" height="14" fill="#333"/></g>
+<rect x="178" y="16" width="44" height="22" rx="11" fill="#346aff"/>
+<text x="200.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">쿠팡</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">핸드드릴 또는 전동드릴 + 날</text>
+<text x="178" y="84" font-size="12.5" fill="#666">병뚜껑·병 바닥 구멍 (3~20mm)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1~3만원 (집에 있으면 0원)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">핸드드릴, 스텝드릴</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#38</text>
+</g>
+<g transform="translate(30,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><path d="M15 55 Q15 40 40 40 L90 40 Q115 40 115 55 L115 75 Q115 90 90 88 Q75 86 70 78 L60 78 Q55 86 40 88 Q15 90 15 75 Z" fill="#cfefff" stroke="#3b7dd8" stroke-width="3"/>
+<path d="M15 60 L2 62 M115 60 L128 62" stroke="#333" stroke-width="4"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">보안경</text>
+<text x="178" y="84" font-size="12.5" fill="#666">발사·압력 테스트 시 필수!</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~3,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 참가자 모두</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">보안경</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#39</text>
+</g>
+<g transform="translate(480,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="25" y="40" width="70" height="60" rx="10" fill="#f2c200"/><circle cx="60" cy="70" r="16" fill="#333"/><rect x="95" y="80" width="25" height="10" fill="#f8f0c0" stroke="#999"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">줄자 + 네임펜 + 사포</text>
+<text x="178" y="84" font-size="12.5" fill="#666">치수 재기·표시·접착면 거칠게</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000원 (합계)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개씩</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">줄자, 사포</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#40</text>
+</g>
+</svg>

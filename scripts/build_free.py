@@ -24,6 +24,7 @@ OUT = os.path.join(ROOT, "free", "data", "days.json")
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NOTES = []
+DEBUG = []
 
 # label, yahoo, stooq, kind(price|yield|fx), unit prefix
 ASSETS = [
@@ -105,7 +106,8 @@ def series(label, ysym, ssym):
             NOTES.append(f"{label}: Yahoo 실패, Stooq 사용")
             return s, "Stooq"
         except Exception as e2:  # noqa: BLE001
-            NOTES.append(f"{label}: 시세 수집 실패 ({type(e).__name__}/{type(e2).__name__})")
+            DEBUG.append(f"{label} yahoo: {str(e)[:200]} | stooq: {str(e2)[:200]}")
+            NOTES.append(f"{label}: 시세 수집 실패")
             return None, None
 
 
@@ -177,7 +179,9 @@ def fetch_news():
             n = 0
             for it in root.iter("item"):
                 title = clean(it.findtext("title"))
-                link = (it.findtext("link") or "").strip()
+                link = (it.findtext("link") or it.findtext("guid") or "").strip()
+                if link.startswith("http://"):
+                    link = "https://" + link[len("http://"):]
                 desc = clean(it.findtext("description"))
                 pd = it.findtext("pubDate")
                 try:
@@ -193,6 +197,7 @@ def fetch_news():
             if src != "한국경제":
                 NOTES.append(f"{src} RSS {n}건")
         except Exception as e:  # noqa: BLE001
+            DEBUG.append(f"RSS {url}: {str(e)[:200]}")
             NOTES.append(f"{src} RSS 실패 ({type(e).__name__})")
     hk = sum(1 for i in items if i["src"] == "한국경제")
     NOTES.append(f"한국경제 RSS {hk}건")
@@ -331,6 +336,10 @@ def main():
         msg += f" · ⚠️ 시세 {len(kpis) - ok}개 실패"
     with open(os.path.join(ROOT, "free", "data", "last_message.txt"), "w", encoding="utf-8") as f:
         f.write(msg)
+    hk = [i for i in items if i["src"] == "한국경제"]
+    DEBUG.append(f"hankyung items={len(hk)} sample={[(i['title'][:30], i['url'][:60], i['when'].isoformat()) for i in hk[:3]]}")
+    with open(os.path.join(ROOT, "free", "data", "debug.json"), "w", encoding="utf-8") as f:
+        json.dump({"at": now.isoformat(), "notes": NOTES, "debug": DEBUG}, f, ensure_ascii=False, indent=1)
     print(msg)
     print("\n".join(NOTES))
     return 0

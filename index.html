@@ -76,6 +76,7 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 /* KPI tiles */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .kpis > .k-top { order: -2; } .kpis > .k-sub { order: -1; } }
 .tile { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; text-align: center; }
 .tile .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
 .tile .val { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
@@ -406,7 +407,25 @@ footer { font-size: 0.7rem; color: var(--muted); }
     }
 
     const tiles = tilesFor(d);
-    if (tiles.length) { const g = el("div", "kpis"); for (const k of tiles) g.append(renderTile(k)); m.append(g); }
+    if (tiles.length) {
+      // SCHD는 S&P 500 아래, 나스닥 100은 TQQQ 아래 (4열: 다음 줄 같은 칸, 2열 모바일: CSS order)
+      let list = tiles.slice();
+      const pick = (re) => { const i = list.findIndex((k) => re.test(k.label || "")); return i >= 0 ? list.splice(i, 1)[0] : null; };
+      const sc = pick(/SCHD/i), nd = pick(/나스닥\s*100|NASDAQ\s*100|NDX/i);
+      if (sc || nd) {
+        const sp = pick(/S&P/), tq = pick(/TQQQ/);
+        list = [sp, tq, list.shift(), list.shift(), sc, nd, ...list].filter(Boolean);
+      }
+      const g = el("div", "kpis");
+      for (const k of list) {
+        const t = renderTile(k);
+        const lb = k.label || "";
+        if (/S&P|TQQQ/.test(lb)) t.classList.add("k-top");
+        else if (/SCHD|나스닥\s*100|NASDAQ\s*100|NDX/i.test(lb)) t.classList.add("k-sub");
+        g.append(t);
+      }
+      m.append(g);
+    }
 
     const vals = Array.isArray(d.valuations) ? d.valuations : [];
     const kr = vals.find((v) => v.section === "kr_construction");

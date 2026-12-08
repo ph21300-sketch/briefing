@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-08T15:11:40.089470+09:00",
+ "notes": [
+  "S&P 500: 시세 수집 실패",
+  "TQQQ: 시세 수집 실패",
+  "미 국채 30년물: 시세 수집 실패",
+  "TMF: 시세 수집 실패",
+  "SCHD: 시세 수집 실패",
+  "나스닥 100: 시세 수집 실패",
+  "코스피: 시세 수집 실패",
+  "원/달러: 시세 수집 실패",
+  "TLT: 시세 수집 실패",
+  "미 국채 10년물: 시세 수집 실패",
+  "한국경제 RSS 실패 (HTTPError)",
+  "한국경제 RSS 실패 (HTTPError)",
+  "한국경제 RSS 실패 (HTTPError)",
+  "메르의 블로그 RSS 50건",
+  "경제뉴스 블로그 RSS 50건",
+  "한국경제 RSS 0건"
+ ],
+ "debug": [
+  "S&P 500 yahoo: yahoo ^GSPC: HTTP Error 429: Too Many Requests | stooq: stooq ^spx: no data",
+  "TQQQ yahoo: yahoo TQQQ: HTTP Error 429: Too Many Requests | stooq: stooq tqqq.us: no data",
+  "미 국채 30년물 yahoo: yahoo ^TYX: HTTP Error 429: Too Many Requests | stooq: stooq 30usy.b: no data",
+  "TMF yahoo: yahoo TMF: HTTP Error 429: Too Many Requests | stooq: stooq tmf.us: no data",
+  "SCHD yahoo: yahoo SCHD: HTTP Error 429: Too Many Requests | stooq: stooq schd.us: no data",
+  "나스닥 100 yahoo: yahoo ^NDX: HTTP Error 429: Too Many Requests | stooq: stooq ^ndx: no data",
+  "코스피 yahoo: yahoo ^KS11: HTTP Error 429: Too Many Requests | stooq: stooq ^kospi: no data",
+  "원/달러 yahoo: yahoo KRW=X: HTTP Error 429: Too Many Requests | stooq: stooq usdkrw: no data",
+  "TLT yahoo: yahoo TLT: HTTP Error 429: Too Many Requests | stooq: stooq tlt.us: no data",
+  "미 국채 10년물 yahoo: yahoo ^TNX: HTTP Error 429: Too Many Requests | stooq: stooq 10usy.b: no data",
+  "RSS https://www.hankyung.com/feed/finance: HTTP Error 403: Forbidden",
+  "RSS https://www.hankyung.com/feed/economy: HTTP Error 403: Forbidden",
+  "RSS https://www.hankyung.com/feed/international: HTTP Error 403: Forbidden",
+  "hankyung items=0 sample=[]"
+ ]
+}

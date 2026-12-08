@@ -1,11 +1,11 @@
 {
- "at": "2026-12-08T15:14:40.850980+09:00",
+ "at": "2026-12-08T15:15:47.553575+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 216건"
+  "한국경제 RSS 214건"
  ],
  "debug": [
-  "hankyung items=216 sample=[('AI가 끌고 금리가 흔든다…2027년 내 돈 어디에 둘', 'https://news.google.com/rss/articles/CBMibEFVX3lxTFBIM0tUTTB', '2026-12-07T21:00:00+00:00'), (\"삼전닉스 개미들 겨우 한숨 돌렸는데…다가오는 '운명의 \", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YaHR4OVJ', '2026-12-07T04:27:11+00:00'), ('5% 돌파 vs 4% 하회…내년 美금리 예측 2023년', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9mZzNiY0R', '2026-12-06T23:58:09+00:00')]"
+  "hankyung items=214 sample=[('AI가 끌고 금리가 흔든다…2027년 내 돈 어디에 둘', 'https://news.google.com/rss/articles/CBMibEFVX3lxTFBIM0tUTTB', '2026-12-07T21:00:00+00:00'), (\"삼전닉스 개미들 겨우 한숨 돌렸는데…다가오는 '운명의 \", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YaHR4OVJ', '2026-12-07T04:27:11+00:00'), ('5% 돌파 vs 4% 하회…내년 美금리 예측 2023년', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9mZzNiY0R', '2026-12-06T23:58:09+00:00')]"
  ]
 }

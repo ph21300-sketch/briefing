@@ -310,8 +310,8 @@ def main():
         kw.append({"word": word, "delta": delta, "tone": k["tone"], "source": "Yahoo" if "Yahoo" in k["sub"] else "Stooq"})
     if mer:
         m = max(mer, key=lambda i: i["when"])
-        t = m["title"] if len(m["title"]) <= 22 else m["title"][:21] + "…"
-        kw.append({"word": "메르 최신글: " + t, "delta": m["when"].astimezone(KST).strftime("%m/%d"), "tone": "neutral", "source": "메르의 블로그"})
+        t = m["title"] if len(m["title"]) <= 14 else m["title"][:13] + "…"
+        kw.append({"word": "메르: " + t, "delta": m["when"].astimezone(KST).strftime("%m/%d"), "tone": "neutral", "source": "메르의 블로그"})
 
     def part(lbl, short_name):
         k = by.get(lbl)

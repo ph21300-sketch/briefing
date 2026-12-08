@@ -39,10 +39,9 @@ ASSETS = [
 ]
 EXTRA = [("TLT", "TLT", "tlt.us"), ("미 국채 10년물", "^TNX", "10usy.b")]
 
-FEEDS = [
-    ("한국경제", "https://www.hankyung.com/feed/finance"),
-    ("한국경제", "https://www.hankyung.com/feed/economy"),
-    ("한국경제", "https://www.hankyung.com/feed/international"),
+GN = "https://news.google.com/rss/search?hl=ko&gl=KR&ceid=KR:ko&q="
+HK_QUERIES = ["국채 금리", "연준 OR FOMC OR 기준금리", "CPI OR 물가", "뉴욕증시 OR 나스닥 OR S&P500", "건설주 OR 건설사", "코스피 OR 환율", "잭슨홀"]
+FEEDS = [("한국경제", GN + urllib.parse.quote("site:hankyung.com " + q + " when:2d")) for q in HK_QUERIES] + [
     ("메르의 블로그", "https://rss.blog.naver.com/ranto28.xml"),
     ("경제뉴스 블로그", "https://rss.blog.naver.com/knewspaper.xml"),
 ]
@@ -97,7 +96,20 @@ def series_stooq(sym):
     return out
 
 
+def series_yf(sym):
+    import yfinance as yf  # GitHub Actions에서 pip로 설치
+    h = yf.Ticker(sym).history(period="1y", interval="1d", auto_adjust=False)
+    out = [(idx.to_pydatetime().astimezone(dt.timezone.utc), float(c)) for idx, c in zip(h.index, h["Close"]) if c == c]
+    if len(out) < 20:
+        raise RuntimeError(f"yfinance {sym}: {len(out)} rows")
+    return out
+
+
 def series(label, ysym, ssym):
+    try:
+        return series_yf(ysym), "Yahoo"
+    except Exception as e0:  # noqa: BLE001
+        DEBUG.append(f"{label} yfinance: {str(e0)[:200]}")
     try:
         return series_yahoo(ysym), "Yahoo"
     except Exception as e:  # noqa: BLE001
@@ -179,6 +191,8 @@ def fetch_news():
             n = 0
             for it in root.iter("item"):
                 title = clean(it.findtext("title"))
+                if src == "한국경제":
+                    title = re.sub(r"\s+-\s+(한국경제|한경[^-]*|hankyung\.com)\s*$", "", title)
                 link = (it.findtext("link") or it.findtext("guid") or "").strip()
                 if link.startswith("http://"):
                     link = "https://" + link[len("http://"):]
@@ -199,6 +213,13 @@ def fetch_news():
         except Exception as e:  # noqa: BLE001
             DEBUG.append(f"RSS {url}: {str(e)[:200]}")
             NOTES.append(f"{src} RSS 실패 ({type(e).__name__})")
+    seen, uniq = set(), []
+    for i in items:
+        if i["title"] in seen:
+            continue
+        seen.add(i["title"])
+        uniq.append(i)
+    items[:] = uniq
     hk = sum(1 for i in items if i["src"] == "한국경제")
     NOTES.append(f"한국경제 RSS {hk}건")
     return items

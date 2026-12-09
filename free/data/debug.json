@@ -1,11 +1,11 @@
 {
- "at": "2026-12-09T08:30:42.825203+09:00",
+ "at": "2026-12-10T08:38:13.672146+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 232건"
+  "한국경제 RSS 246건"
  ],
  "debug": [
-  "hankyung items=232 sample=[('AI가 끌고 금리가 흔든다…2027년 내 돈 어디에 둘', 'https://news.google.com/rss/articles/CBMibEFVX3lxTFBIM0tUTTB', '2026-12-07T21:00:00+00:00'), ('FOMC 개막…점도표에 따른 채권 투자 전략은', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjZFpxNGh', '2026-12-08T09:56:14+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiZkFVX3lxTE5LT19sU2R', '2026-12-08T08:56:40+00:00')]"
+  "hankyung items=246 sample=[('[속보] 뉴욕증시, 매파 연준에도 장 막판 반등…국채금', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tQWZ4T04', '2026-12-09T21:02:44+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UR29VaDM', '2026-12-08T11:11:07+00:00'), ('FOMC 개막…점도표에 따른 채권 투자 전략은', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjZFpxNGh', '2026-12-08T09:56:14+00:00')]"
  ]
 }

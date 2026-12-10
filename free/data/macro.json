@@ -61,5 +61,209 @@
   "unratePrev": 4.1,
   "wageYoy": 2.972972972972987,
   "wageMom": 0.2104155707522315
+ },
+ "auctions": {
+  "_list": [
+   {
+    "term": "10-Year",
+    "date": "2026-12-08",
+    "cusip": "91282CRX1",
+    "reopening": true,
+    "high": 4.977,
+    "btc": 2.64,
+    "indirect": 73.4
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-11-18",
+    "cusip": "912810UZ9",
+    "reopening": false,
+    "high": 5.459,
+    "btc": 2.63,
+    "indirect": 60.2
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-11-10",
+    "cusip": "91282CRX1",
+    "reopening": false,
+    "high": 5.02,
+    "btc": 2.46,
+    "indirect": 61.2
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-10-21",
+    "cusip": "912810UX4",
+    "reopening": true,
+    "high": 5.469,
+    "btc": 2.73,
+    "indirect": 58.2
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-10-07",
+    "cusip": "91282CRF0",
+    "reopening": true,
+    "high": 5.3,
+    "btc": 2.77,
+    "indirect": 80.3
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-09-15",
+    "cusip": "912810UX4",
+    "reopening": true,
+    "high": 5.42,
+    "btc": 2.57,
+    "indirect": 52.5
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-09-09",
+    "cusip": "91282CRF0",
+    "reopening": true,
+    "high": 4.834,
+    "btc": 2.71,
+    "indirect": 79.2
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-08-19",
+    "cusip": "912810UX4",
+    "reopening": false,
+    "high": 5.204,
+    "btc": 2.53,
+    "indirect": 62.9
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-08-12",
+    "cusip": "91282CRF0",
+    "reopening": false,
+    "high": 4.683,
+    "btc": 2.53,
+    "indirect": 76.7
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-07-22",
+    "cusip": "912810UV8",
+    "reopening": true,
+    "high": 5.163,
+    "btc": 2.64,
+    "indirect": 69.1
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-07-08",
+    "cusip": "91282CQQ7",
+    "reopening": true,
+    "high": 4.58,
+    "btc": 2.59,
+    "indirect": 81.5
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-06-16",
+    "cusip": "912810UV8",
+    "reopening": true,
+    "high": 4.927,
+    "btc": 2.75,
+    "indirect": 71.6
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-06-10",
+    "cusip": "91282CQQ7",
+    "reopening": true,
+    "high": 4.538,
+    "btc": 2.57,
+    "indirect": 78.2
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-05-20",
+    "cusip": "912810UV8",
+    "reopening": false,
+    "high": 5.122,
+    "btc": 2.55,
+    "indirect": 67.7
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-05-12",
+    "cusip": "91282CQQ7",
+    "reopening": false,
+    "high": 4.468,
+    "btc": 2.4,
+    "indirect": 64.0
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-04-22",
+    "cusip": "912810UT3",
+    "reopening": true,
+    "high": 4.883,
+    "btc": 2.68,
+    "indirect": 67.4
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-04-08",
+    "cusip": "91282CPZ8",
+    "reopening": true,
+    "high": 4.282,
+    "btc": 2.43,
+    "indirect": 65.3
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-03-17",
+    "cusip": "912810UT3",
+    "reopening": true,
+    "high": 4.817,
+    "btc": 2.76,
+    "indirect": 69.2
+   },
+   {
+    "term": "10-Year",
+    "date": "2026-03-11",
+    "cusip": "91282CPZ8",
+    "reopening": true,
+    "high": 4.217,
+    "btc": 2.45,
+    "indirect": 74.5
+   },
+   {
+    "term": "20-Year",
+    "date": "2026-02-18",
+    "cusip": "912810UT3",
+    "reopening": false,
+    "high": 4.664,
+    "btc": 2.36,
+    "indirect": 55.2
+   }
+  ],
+  "91282CRX1_2026-12-08": {
+   "wi": 4.983,
+   "method": "^TNX 오후 1시",
+   "estimated": false
+  },
+  "91282CRX1_2026-11-10": {
+   "wi": 5.008,
+   "method": "^TNX 오후 1시 (신규물, 근사)",
+   "estimated": true
+  },
+  "912810UZ9_2026-11-18": {
+   "wi": 5.438,
+   "method": "재무부 20년 종가 + 10·30년 장중 변화로 추정",
+   "estimated": true
+  },
+  "912810UX4_2026-10-21": {
+   "wi": 5.441,
+   "method": "재무부 20년 종가 + 10·30년 장중 변화로 추정",
+   "estimated": true
+  }
  }
 }

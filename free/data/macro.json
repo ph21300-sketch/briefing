@@ -1,0 +1,31 @@
+{
+ "fed": {
+  "lower": 3.75,
+  "upper": 4.0,
+  "asOf": "2026-12-09",
+  "lastChange": "2026-09-17",
+  "lastChangeBp": 25,
+  "yearLow": 3.75,
+  "yearHigh": 4.0,
+  "yearAvg": 3.808219178082192
+ },
+ "nextFomc": {
+  "start": "2027-01-26",
+  "end": "2027-01-27",
+  "sep": false
+ },
+ "lastFomc": {
+  "start": "2026-12-08",
+  "end": "2026-12-09"
+ },
+ "cpi": {
+  "month": "2026-10",
+  "yoy": 2.772544936297572,
+  "yoyPrev": 2.565840844021827,
+  "mom": 0.2962560785609636,
+  "src": "FRED",
+  "estimated": true,
+  "pce": 3.26111744583808,
+  "pceMonth": "2026-10"
+ }
+}

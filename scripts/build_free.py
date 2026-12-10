@@ -264,6 +264,237 @@ def build_sections(items):
     return secs, [i for i in items if i["src"] == "메르의 블로그"]
 
 
+# ── 월간 거시지표: 미국 기준금리 · 근원 CPI (FRED 공개 CSV, 키 불필요) ──────────────
+MACRO_CACHE = os.path.join(ROOT, "free", "data", "macro.json")
+FOMC_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
+                                      "august", "september", "october", "november", "december"], 1)}
+
+
+def fred(series_id, start):
+    # 브라우저 UA를 보내면 FRED가 막는 경우가 있어 단순 UA를 쓴다
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "briefing-bot/1.0"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                raw = r.read().decode("utf-8", "replace")
+            out = []
+            for row in list(csv.reader(io.StringIO(raw)))[1:]:
+                try:
+                    out.append((row[0], float(row[1])))
+                except Exception:  # noqa: BLE001  ('.' = 결측)
+                    pass
+            if out:
+                return out
+            last = "empty"
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"FRED {series_id}: {str(last)[:150]}")
+
+
+def bls_core_cpi():
+    # FRED 실패 시 예비: BLS 공개 API v1 (계절조정 근원 CPI 지수)
+    raw = get("https://api.bls.gov/publicAPI/v1/timeseries/data/CUSR0000SA0L1E")
+    data = json.loads(raw)["Results"]["series"][0]["data"]
+    out = [(f"{d['year']}-{d['period'][1:]}-01", float(d["value"])) for d in data if d["period"].startswith("M") and d["period"] != "M13"]
+    out.sort()
+    if len(out) < 14:
+        raise RuntimeError("BLS: data too short")
+    return out
+
+
+def yoy(series, i=-1):
+    """(전년비 %, 추정 여부). 1년 전 달 값이 없으면(예: 2025년 10월 셧다운으로 미발표)
+    앞뒤 달 값의 기하평균으로 기준값을 추정하고 추정=True 로 돌려준다."""
+    d, v = series[i]
+    y, m = int(d[:4]), int(d[5:7])
+    vals = dict(series)
+    key = lambda yy, mm: f"{yy + (mm - 1) // 12}-{(mm - 1) % 12 + 1:02d}-01"  # noqa: E731
+    prev = vals.get(key(y - 1, m))
+    if prev is not None:
+        return (v / prev - 1) * 100, False
+    a, b = vals.get(key(y - 1, m - 1)), vals.get(key(y - 1, m + 1))
+    if a is None or b is None:
+        return None, False
+    return (v / (a * b) ** 0.5 - 1) * 100, True
+
+
+def next_fomc(today):
+    raw = get(FOMC_URL).decode("utf-8", "replace")
+    meetings = []
+    for block in re.split(r"<h4><a[^>]*>", raw)[1:]:
+        ym = re.match(r"(\d{4}) FOMC Meetings", block)
+        if not ym:
+            continue
+        year = int(ym.group(1))
+        for mon, days in re.findall(r"fomc-meeting__month[^>]*><strong>([^<]+)</strong>.*?fomc-meeting__date[^>]*>([^<]+)<", block, re.S):
+            mons = [MONTHS.get(x.strip().lower()) for x in re.split(r"[/-]", mon)]
+            nums = re.findall(r"\d+", days)
+            if not mons or not mons[0] or not nums:
+                continue
+            try:
+                start = dt.date(year, mons[0], int(nums[0]))
+                end_m = mons[-1] if (len(mons) > 1 and mons[-1]) else mons[0]
+                end = dt.date(year, end_m, int(nums[-1]))
+            except ValueError:
+                continue
+            meetings.append((start, end, "*" in days))
+    meetings.sort()
+    up = [m for m in meetings if m[1] >= today]
+    past = [m for m in meetings if m[1] < today]
+    return (up[0] if up else None), (past[-1] if past else None)
+
+
+def build_macro(today):
+    try:
+        cache = json.load(open(MACRO_CACHE, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    start = (today - dt.timedelta(days=800)).isoformat()
+
+    # 1) 기준금리 (목표 범위 상단·하단)
+    fed = None
+    try:
+        up, lo = fred("DFEDTARU", start), fred("DFEDTARL", start)
+        lo_map = dict(lo)
+        cur_d, cur_u = up[-1]
+        cur_l = lo_map.get(cur_d, lo[-1][1])
+        chg_d, chg_bp = None, 0
+        for i in range(len(up) - 1, 0, -1):
+            if up[i][1] != up[i - 1][1]:
+                chg_d, chg_bp = up[i][0], round((up[i][1] - up[i - 1][1]) * 100)
+                break
+        yr = [v for d, v in up if d >= (today - dt.timedelta(days=365)).isoformat()]
+        fed = {"lower": cur_l, "upper": cur_u, "asOf": cur_d, "lastChange": chg_d, "lastChangeBp": chg_bp,
+               "yearLow": min(yr), "yearHigh": max(yr), "yearAvg": sum(yr) / len(yr)}
+        cache["fed"] = fed
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"fed: {str(e)[:200]}")
+        fed = cache.get("fed")
+        NOTES.append("기준금리: FRED 수집 실패, 이전 값 유지" if fed else "기준금리: 수집 실패")
+    try:
+        nf, lf = next_fomc(today)
+        if nf:
+            cache["nextFomc"] = {"start": nf[0].isoformat(), "end": nf[1].isoformat(), "sep": nf[2]}
+        if lf:
+            cache["lastFomc"] = {"start": lf[0].isoformat(), "end": lf[1].isoformat()}
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"fomc calendar: {str(e)[:200]}")
+    nf = cache.get("nextFomc")
+    if nf and nf["end"] < today.isoformat():
+        nf = None
+
+    # 2) 근원 CPI (전년비·전월비) + 근원 PCE (연준 목표 기준)
+    cpi = None
+    try:
+        try:
+            s, src = fred("CPILFESL", start), "FRED"
+        except Exception as e:  # noqa: BLE001
+            DEBUG.append(f"cpi fred: {str(e)[:200]}")
+            s, src = bls_core_cpi(), "BLS"
+        (y1, est1), (y0, _) = yoy(s, -1), yoy(s, -2)
+        mom = (s[-1][1] / s[-2][1] - 1) * 100
+        cpi = {"month": s[-1][0][:7], "yoy": y1, "yoyPrev": y0, "mom": mom, "src": src, "estimated": est1}
+        try:
+            p = fred("PCEPILFE", start)
+            cpi["pce"], cpi["pceMonth"] = yoy(p, -1)[0], p[-1][0][:7]
+        except Exception as e:  # noqa: BLE001
+            DEBUG.append(f"pce: {str(e)[:200]}")
+            if cache.get("cpi", {}).get("pce") is not None:
+                cpi["pce"], cpi["pceMonth"] = cache["cpi"]["pce"], cache["cpi"].get("pceMonth")
+        if y1 is None:
+            raise RuntimeError("YoY 계산 불가")
+        cache["cpi"] = cpi
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"cpi: {str(e)[:200]}")
+        cpi = cache.get("cpi")
+        NOTES.append("근원 CPI: 수집 실패, 이전 값 유지" if cpi else "근원 CPI: 수집 실패")
+
+    os.makedirs(os.path.dirname(MACRO_CACHE), exist_ok=True)
+    with open(MACRO_CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=1)
+
+    kpis, cards, kw, cal = [], [], [], []
+    md = lambda iso: f"{int(iso[5:7])}/{int(iso[8:10])}"  # noqa: E731
+    nf_txt = None
+    if nf:
+        a, b = nf["start"], nf["end"]
+        nf_txt = f"{md(a)}~{md(b)}" if a != b else md(a)
+        cal.append({"date": a[5:7] + "/" + a[8:10], "event": f"FOMC 회의 ({nf_txt}{', 경제전망 발표' if nf.get('sep') else ''})"})
+
+    if fed:
+        rng = f"{fed['lower']:.2f}~{fed['upper']:.2f}%"
+        bp, cd = fed["lastChangeBp"], fed["lastChange"]
+        recent = cd and (today - dt.date.fromisoformat(cd)).days <= 60
+        lf = cache.get("lastFomc")
+        # 회의 결과는 다음 날짜부터 적용되어 FRED에 하루 늦게 올라온다 → 그 사이엔 '반영 대기'로 표시
+        pending = bool(lf) and fed["asOf"] <= lf["end"]
+        if pending:
+            change = f"FOMC({md(lf['start'])}~{md(lf['end'])}) 결과 반영 대기"
+            dir_, tone = "flat", "neutral"
+        elif recent and bp:
+            change = f"{bp:+d}bp {'인상' if bp > 0 else '인하'} ({md(cd)})"
+            dir_, tone = ("up", "bad") if bp > 0 else ("down", "good")
+        else:
+            change = "동결" + (f" (마지막 변경 {cd[:4]}/{md(cd)})" if cd else "")
+            dir_, tone = "flat", "neutral"
+        sub = f"목표 범위 · {md(fed['asOf'])} 기준 · FRED" + (f" · 다음 FOMC {nf_txt}" if nf_txt else "")
+        k = {"label": "미 기준금리", "value": rng, "change": change, "dir": dir_, "tone": tone, "sub": sub}
+        if fed["yearHigh"] > fed["yearLow"]:
+            k["range52"] = {"low": fed["yearLow"], "high": fed["yearHigh"], "avg": round(fed["yearAvg"], 3), "current": fed["upper"],
+                            "lowLabel": f"{fed['yearLow']:.2f}%", "highLabel": f"{fed['yearHigh']:.2f}%",
+                            "avgLabel": f"{fed['yearAvg']:.2f}%", "currentLabel": f"{fed['upper']:.2f}%"}
+        kpis.append(k)
+        kw.append({"word": "기준금리", "delta": rng, "tone": tone, "source": "FRED"})
+        if pending:
+            now_txt = (f"FRED 자료는 {md(fed['asOf'])} 기준 {rng}이며, {md(lf['start'])}~{md(lf['end'])} FOMC 결정은 "
+                       "적용일 다음 날 자료에 반영됩니다(뉴스 탭의 기준금리·FOMC 기사 참고).")
+        elif recent and bp:
+            now_txt = f"최근 {md(cd)}에 {abs(bp)}bp {'인상' if bp > 0 else '인하'}되어 지금은 {rng}입니다."
+        else:
+            now_txt = f"지금은 {rng}로 유지되고 있습니다" + (f"(마지막 변경 {cd[:4]}년 {md(cd)}, {bp:+d}bp)." if cd else ".")
+        cards.append({
+            "section": "macro_fed", "title": "미국 기준금리란?",
+            "metrics": [{"label": "현재 목표 범위", "value": rng},
+                        {"label": "1년 범위", "value": f"{fed['yearLow']:.2f}~{fed['yearHigh']:.2f}%"}]
+                       + ([{"label": "다음 FOMC", "value": nf_txt}] if nf_txt else []),
+            "verdict": ("연준(Fed)이 FOMC 회의(1년 8번)에서 정하는 은행 간 초단기 금리(연방기금금리)의 목표 범위입니다. "
+                        "올리면 대출·채권 금리가 함께 오르기 쉬워 주식·장기채(TMF)에 부담이고, 내리면 반대입니다. "
+                        + now_txt + " 회의가 끝나면 다음 날 아침 자동으로 반영됩니다."),
+        })
+
+    if cpi:
+        y1, y0, mom = cpi["yoy"], cpi.get("yoyPrev"), cpi["mom"]
+        mlabel = f"{int(cpi['month'][5:7])}월"
+        diff = None if y0 is None else y1 - y0
+        dir_ = "flat" if diff is None or abs(diff) < 0.05 else ("up" if diff > 0 else "down")
+        tone = {"up": "bad", "down": "good"}.get(dir_, "neutral")
+        est = " · 작년 같은 달 자료가 없어 추정" if cpi.get("estimated") else ""
+        k = {"label": f"근원 CPI ({mlabel})", "value": f"{y1:.1f}%" + ("*" if est else ""), "change": f"전월비 {mom:+.1f}%",
+             "dir": dir_, "tone": tone,
+             "sub": (f"전년비 · 직전달 {y0:.1f}% · {cpi['src']}" if y0 is not None else f"전년비 · {cpi['src']}") + est}
+        if cpi.get("pce") is not None:
+            k["meter"] = {"value": round(cpi["pce"], 2), "min": 0, "max": 5, "mark": 2,
+                          "valueLabel": f"근원 PCE {cpi['pce']:.1f}%", "markLabel": "목표 2%"}
+        kpis.append(k)
+        kw.append({"word": f"근원 CPI {mlabel}", "delta": f"{y1:.1f}% (전월비 {mom:+.1f}%)", "tone": tone, "source": cpi["src"]})
+        gap = y1 - 2
+        trend = "" if diff is None else (f" 직전달 {y0:.1f}%보다 {'높아져 물가 압력이 커졌습니다' if diff >= 0.05 else '낮아져 물가가 둔화됐습니다' if diff <= -0.05 else '비슷합니다'}.")
+        cards.append({
+            "section": "macro_cpi", "title": "근원 CPI란?",
+            "metrics": [{"label": f"{mlabel} 전년비", "value": f"{y1:.1f}%", "avg": "2%", "avgLabel": "목표"},
+                        {"label": "전월비", "value": f"{mom:+.1f}%"}]
+                       + ([{"label": "근원 PCE", "value": f"{cpi['pce']:.1f}%"}] if cpi.get("pce") is not None else []),
+            "verdict": ("변동이 큰 식료품·에너지를 뺀 소비자물가 상승률로, 물가의 '기본 흐름'을 보여 줍니다. "
+                        "연준 목표(2%, 근원 PCE 기준)보다 높으면 금리 인하가 늦어지거나 인상 압력이 생깁니다. "
+                        f"{mlabel} 근원 CPI는 1년 전보다 {y1:.1f}% 올라 목표보다 {abs(gap):.1f}%p {'높습니다' if gap > 0 else '낮습니다'}."
+                        + trend + (" (*작년 같은 달 CPI가 발표되지 않아 앞뒤 달로 추정한 값입니다.)" if est else "") + " 매달 중순 미 노동통계국 발표 후 다음 날 아침 자동으로 반영됩니다."),
+        })
+    return kpis, cards, kw, cal
+
+
 def main():
     now = dt.datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
@@ -292,6 +523,9 @@ def main():
     if "나스닥 100" in by and "TQQQ" in by and by["나스닥 100"].get("_pct") is not None and by["TQQQ"].get("_pct") is not None:
         by["나스닥 100"]["sub"] += f" · TQQQ {by['TQQQ']['_pct']:+.2f}% vs NDX {by['나스닥 100']['_pct']:+.2f}%"
 
+    mk, mcards, mkw, mcal = build_macro(now.date())
+    kpis += mk
+
     items = fetch_news()
     sections, mer = build_sections(items)
 
@@ -313,6 +547,8 @@ def main():
         t = m["title"] if len(m["title"]) <= 14 else m["title"][:13] + "…"
         kw.append({"word": "메르: " + t, "delta": m["when"].astimezone(KST).strftime("%m/%d"), "tone": "neutral", "source": "메르의 블로그"})
 
+    kw += mkw
+
     def part(lbl, short_name):
         k = by.get(lbl)
         if not k or "range52" not in k:
@@ -332,8 +568,10 @@ def main():
         "headline": headline,
         "keywords": kw,
         "kpis": kpis,
+        "valuations": mcards,
+        "calendar": mcal,
         "sections": sections,
-        "notes": ["무료 자동판: AI 요약·판단 없이 시세(Yahoo/Stooq)와 RSS 제목만 모읍니다. FOMC 확률·CPI·PBR 등은 포함하지 않습니다.",
+        "notes": ["무료 자동판: AI 요약·판단 없이 시세(Yahoo/Stooq), 기준금리·근원 CPI(FRED), RSS 제목만 모읍니다. FOMC 확률·PBR 등은 포함하지 않습니다.",
                   "색은 규칙 기반입니다: 주가·TMF·SCHD 상승 = 빨강, 금리 상승 = 파랑, 환율은 회색."] + NOTES[:4],
     }
 

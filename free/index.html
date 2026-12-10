@@ -104,6 +104,7 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 /* middle row */
 .mid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; }
 @media (max-width: 900px) { .mid { grid-template-columns: minmax(0, 1fr); } }
+.mid.flow { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
 .pref { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; border: 1px solid currentColor; font-family: var(--font-body); }
 .pref.low { color: var(--down); } .pref.mid { color: var(--flat); } .pref.high { color: var(--up); }
 .vbody { padding: 8px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -440,7 +441,11 @@ footer { font-size: 0.7rem; color: var(--muted); }
       for (const x of d.calendar) { const li = el("li"); li.append(el("span", "d", x.date), el("span", null, x.event)); ul.append(li); }
       c.append(ul); side.append(c);
     }
-    if (side.children.length) mid.append(side);
+    if (!kr && side.children.length) {
+      // 건설 카드가 없는 무료판: 설명 카드·일정을 나란히 (좁은 화면에서는 한 줄씩)
+      mid.classList.add("flow");
+      mid.append(...side.children);
+    } else if (side.children.length) mid.append(side);
     if (mid.children.length) m.append(mid);
 
     m.append(renderNews(d));

@@ -465,10 +465,12 @@ def treasury_auctions():
             continue
         tot = float(x.get("subtotalCompetitiveParAwardedInsideOfOfferingAmount") or 0) or None
         ind = float(x.get("indirectBiddersCompetitiveParAwarded") or 0)
+        pdl = float(x.get("primaryDealersCompetitiveParAwarded") or 0)
         res.append({"term": x["originalSecurityTerm"], "date": x["competitiveAuctionCloseDate"][:10],
                     "cusip": x["cusip"], "reopening": x.get("reopening") == "Yes",
                     "high": float(x["highYield"]), "btc": float(x.get("bidToCoverRatio") or 0) or None,
-                    "indirect": round(ind / tot * 100, 1) if tot else None})
+                    "indirect": round(ind / tot * 100, 1) if tot else None,
+                    "dealer": round(pdl / tot * 100, 1) if tot else None})
     res.sort(key=lambda a: a["date"], reverse=True)
     return res
 
@@ -528,7 +530,7 @@ def build_auctions(today, cache):
                 if ev:
                     store[key] = ev
             r = {"term": name, "date": a["date"], "month": f"{int(a['date'][5:7])}월", "high": a["high"],
-                 "btc": a["btc"], "indirect": a["indirect"], "reopening": a["reopening"], "latest": i == 0}
+                 "btc": a["btc"], "indirect": a["indirect"], "dealer": a.get("dealer"), "reopening": a["reopening"], "latest": i == 0}
             if ev:
                 diff = round((a["high"] - ev["wi"]) * 100, 1)
                 if diff > thr:
@@ -548,6 +550,7 @@ def build_auctions(today, cache):
             what = {"스탑스루": "수요 강함", "테일": "수요 약함"}.get(L["status"], "예상 수준")
             now_y = f"(현재 {cur[name]:.2f}%)" if name in cur else ""
             ind = f", 간접입찰 {L['indirect']:.1f}%" if L.get("indirect") is not None else ""
+            ind += f", 프라이머리 딜러 {L['dealer']:.1f}%" if L.get("dealer") is not None else ""
             head.append(f"{name}{now_y} {md_} 입찰 {L['status']}({L['diffBp']:+.1f}bp{est}, {what}{ind})")
             kw.append({"word": f"{name} 입찰 {L['month']}", "delta": f"{L['status']} {L['diffBp']:+.1f}bp", "tone": L["tone"],
                        "source": "TreasuryDirect"})
@@ -564,7 +567,7 @@ def build_auctions(today, cache):
                         "asOf": f"{int(cur['asOf'][5:7])}/{int(cur['asOf'][8:10])}"}} if cur else {}),
         "explain": ("국채 입찰에서 실제 낙찰금리가 마감 직전(오후 1시 ET) 시장금리보다 낮으면 '스탑스루'(사려는 사람이 많아 비싸게 팔림, 수요 강함), "
                     "높으면 '테일'(금리를 더 얹어 줘야 팔림, 수요 약함)입니다. 테일이 이어지면 장기금리 상승 압력, 스탑스루는 하락 요인으로 봅니다. "
-                    "10년물은 매달 둘째 주, 20년물은 매달 셋째 주 무렵 입찰합니다. 응찰률(bid-to-cover)이 높고 간접입찰(해외 중앙은행·기관 등이 딜러를 통해 낸 수요) 비중이 클수록 수요가 강합니다."),
+                    "10년물은 매달 둘째 주, 20년물은 매달 셋째 주 무렵 입찰합니다. 응찰률(bid-to-cover)이 높고 간접입찰(해외 중앙은행·기관 등이 딜러를 통해 낸 수요) 비중이 클수록 수요가 강하고, 다 팔리지 않은 물량을 떠안는 프라이머리 딜러 비중이 낮을수록 수요가 좋았다는 뜻입니다."),
         "source": "낙찰금리·응찰률: TreasuryDirect. 현재 금리: 재무부 일별 국채금리(전 영업일). 비교 금리: 10년물 Yahoo ^TNX 오후 1시, 20년물은 무료 실시간 시세가 없어 재무부 종가로 추정(±1bp 이내는 '판단 어려움').",
     }
     return card, ("국채 입찰: " + ", ".join(head) + ".") if head else "", kw
@@ -830,8 +833,13 @@ def build_macro(today):
                 ind = f"간접 {L['indirect']:.1f}%"
                 if P and P.get("indirect") is not None:
                     ind += f" (전월 {P['indirect']:.1f}%)"
+            dlr = None
+            if L.get("dealer") is not None:
+                dlr = f"딜러 {L['dealer']:.1f}%"
+                if P and P.get("dealer") is not None:
+                    dlr += f" (전월 {P['dealer']:.1f}%)"
             pairs.append({"name": f"{t} {L['month']}", "high": f"{L['high']:.3f}%", "status": L["status"], "bp": bp, "tone": L["tone"],
-                          **({"indirect": ind} if ind else {})})
+                          **({"indirect": ind} if ind else {}), **({"dealer": dlr} if dlr else {})})
         if pairs:
             cur = auction_card.get("current") or {}
             kpis.append({"label": "미 국채 입찰", "pairs": pairs,

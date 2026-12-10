@@ -1,11 +1,11 @@
 {
- "at": "2026-12-10T14:08:45.369182+09:00",
+ "at": "2026-12-10T14:13:31.600806+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 245건"
+  "한국경제 RSS 247건"
  ],
  "debug": [
-  "hankyung items=245 sample=[('[속보] 뉴욕증시, 매파 연준에도 장 막판 반등…국채금', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tQWZ4T04', '2026-12-09T21:02:44+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UR29VaDM', '2026-12-08T11:11:07+00:00'), ('내년 금리, 전쟁 아닌 빚이 정한다', 'https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4YUN2akR', '2026-12-09T21:00:00+00:00')]"
+  "hankyung items=247 sample=[('[속보] 뉴욕증시, 매파 연준에도 장 막판 반등…국채금', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tQWZ4T04', '2026-12-09T21:02:44+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UR29VaDM', '2026-12-08T11:11:07+00:00'), ('내년 금리, 전쟁 아닌 빚이 정한다', 'https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4YUN2akR', '2026-12-09T21:00:00+00:00')]"
  ]
 }

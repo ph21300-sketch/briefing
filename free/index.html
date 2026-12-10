@@ -82,11 +82,12 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .tile .val { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .tile .chg { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 500; }
 .tile .pairs { display: flex; flex-direction: column; gap: 4px; margin: 2px 0; }
-.tile .pair { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; text-align: left; font-size: 0.84rem; }
-.tile .pair .pn { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
-.tile .pair .ps { font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
-@media (max-width: 900px) { .tile .pair { grid-template-columns: 1fr auto; gap: 0 6px; } .tile .pair .pn { grid-column: 1 / -1; } }
-.tile .pair .pb { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.tile .pair { display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.tile .pair .pn { color: var(--muted); font-size: 0.74rem; }
+.tile .pair .pv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.tile .pair .ph { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
+.tile .pair .pb { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.88rem; white-space: nowrap; }
+.tile .pair .ps { font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
 .tile .sub { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 .tile.textonly .val { font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; line-height: 1.45; }
 .meter { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
@@ -262,7 +263,12 @@ footer { font-size: 0.7rem; color: var(--muted); }
       const box = el("div", "pairs");
       for (const p of k.pairs) {
         const row = el("div", "pair");
-        row.append(el("span", "pn", p.name), el("span", "ps " + toneCls(p.tone, null), p.status), el("span", "pb " + toneCls(p.tone, null), p.bp || ""));
+        row.append(el("span", "pn", p.name));
+        const v = el("span", "pv");
+        if (p.high) v.append(el("span", "ph", "낙찰 " + p.high));
+        if (p.bp) v.append(el("span", "pb " + toneCls(p.tone, null), p.bp));
+        v.append(el("span", "ps " + toneCls(p.tone, null), p.status));
+        row.append(v);
         box.append(row);
       }
       t.append(box);

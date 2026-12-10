@@ -71,7 +71,8 @@
     "reopening": true,
     "high": 4.977,
     "btc": 2.64,
-    "indirect": 73.4
+    "indirect": 73.4,
+    "dealer": 4.0
    },
    {
     "term": "20-Year",
@@ -80,7 +81,8 @@
     "reopening": false,
     "high": 5.459,
     "btc": 2.63,
-    "indirect": 60.2
+    "indirect": 60.2,
+    "dealer": 13.1
    },
    {
     "term": "10-Year",
@@ -89,7 +91,8 @@
     "reopening": false,
     "high": 5.02,
     "btc": 2.46,
-    "indirect": 61.2
+    "indirect": 61.2,
+    "dealer": 9.8
    },
    {
     "term": "20-Year",
@@ -98,7 +101,8 @@
     "reopening": true,
     "high": 5.469,
     "btc": 2.73,
-    "indirect": 58.2
+    "indirect": 58.2,
+    "dealer": 10.3
    },
    {
     "term": "10-Year",
@@ -107,7 +111,8 @@
     "reopening": true,
     "high": 5.3,
     "btc": 2.77,
-    "indirect": 80.3
+    "indirect": 80.3,
+    "dealer": 2.5
    },
    {
     "term": "20-Year",
@@ -116,7 +121,8 @@
     "reopening": true,
     "high": 5.42,
     "btc": 2.57,
-    "indirect": 52.5
+    "indirect": 52.5,
+    "dealer": 16.9
    },
    {
     "term": "10-Year",
@@ -125,7 +131,8 @@
     "reopening": true,
     "high": 4.834,
     "btc": 2.71,
-    "indirect": 79.2
+    "indirect": 79.2,
+    "dealer": 4.3
    },
    {
     "term": "20-Year",
@@ -134,7 +141,8 @@
     "reopening": false,
     "high": 5.204,
     "btc": 2.53,
-    "indirect": 62.9
+    "indirect": 62.9,
+    "dealer": 12.5
    },
    {
     "term": "10-Year",
@@ -143,7 +151,8 @@
     "reopening": false,
     "high": 4.683,
     "btc": 2.53,
-    "indirect": 76.7
+    "indirect": 76.7,
+    "dealer": 8.6
    },
    {
     "term": "20-Year",
@@ -152,7 +161,8 @@
     "reopening": true,
     "high": 5.163,
     "btc": 2.64,
-    "indirect": 69.1
+    "indirect": 69.1,
+    "dealer": 14.7
    },
    {
     "term": "10-Year",
@@ -161,7 +171,8 @@
     "reopening": true,
     "high": 4.58,
     "btc": 2.59,
-    "indirect": 81.5
+    "indirect": 81.5,
+    "dealer": 7.8
    },
    {
     "term": "20-Year",
@@ -170,7 +181,8 @@
     "reopening": true,
     "high": 4.927,
     "btc": 2.75,
-    "indirect": 71.6
+    "indirect": 71.6,
+    "dealer": 8.5
    },
    {
     "term": "10-Year",
@@ -179,7 +191,8 @@
     "reopening": true,
     "high": 4.538,
     "btc": 2.57,
-    "indirect": 78.2
+    "indirect": 78.2,
+    "dealer": 9.5
    },
    {
     "term": "20-Year",
@@ -188,7 +201,8 @@
     "reopening": false,
     "high": 5.122,
     "btc": 2.55,
-    "indirect": 67.7
+    "indirect": 67.7,
+    "dealer": 9.4
    },
    {
     "term": "10-Year",
@@ -197,7 +211,8 @@
     "reopening": false,
     "high": 4.468,
     "btc": 2.4,
-    "indirect": 64.0
+    "indirect": 64.0,
+    "dealer": 12.0
    },
    {
     "term": "20-Year",
@@ -206,7 +221,8 @@
     "reopening": true,
     "high": 4.883,
     "btc": 2.68,
-    "indirect": 67.4
+    "indirect": 67.4,
+    "dealer": 9.7
    },
    {
     "term": "10-Year",
@@ -215,7 +231,8 @@
     "reopening": true,
     "high": 4.282,
     "btc": 2.43,
-    "indirect": 65.3
+    "indirect": 65.3,
+    "dealer": 10.8
    },
    {
     "term": "20-Year",
@@ -224,7 +241,8 @@
     "reopening": true,
     "high": 4.817,
     "btc": 2.76,
-    "indirect": 69.2
+    "indirect": 69.2,
+    "dealer": 9.2
    },
    {
     "term": "10-Year",
@@ -233,7 +251,8 @@
     "reopening": true,
     "high": 4.217,
     "btc": 2.45,
-    "indirect": 74.5
+    "indirect": 74.5,
+    "dealer": 12.7
    },
    {
     "term": "20-Year",
@@ -242,7 +261,8 @@
     "reopening": false,
     "high": 4.664,
     "btc": 2.36,
-    "indirect": 55.2
+    "indirect": 55.2,
+    "dealer": 17.6
    }
   ],
   "91282CRX1_2026-12-08": {

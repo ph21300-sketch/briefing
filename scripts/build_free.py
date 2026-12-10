@@ -481,6 +481,26 @@ def build_macro(today):
         cpi = cache.get("cpi")
         NOTES.append("근원 CPI: 수집 실패, 이전 값 유지" if cpi else "근원 CPI: 수집 실패")
 
+    # 3) 고용보고서: 비농업 일자리(PAYEMS, 천 명) · 실업률 · 시간당 임금
+    jobs = None
+    try:
+        pay = fred("PAYEMS", start)
+        ur = fred("UNRATE", start)
+        wg = fred("CES0500000003", start)
+        ch = [(pay[i][0], pay[i][1] - pay[i - 1][1]) for i in range(1, len(pay))]
+        last12 = [c for _, c in ch[-13:-1]]  # 이번 달 직전 12개월
+        jobs = {"month": pay[-1][0][:7], "change": ch[-1][1], "prevChange": ch[-2][1],
+                "avg12": sum(last12) / len(last12), "hist": [round(c, 1) for _, c in ch[-13:]],
+                "unrate": ur[-1][1] if ur[-1][0] == pay[-1][0] else None,
+                "unratePrev": ur[-2][1] if len(ur) > 1 and ur[-1][0] == pay[-1][0] else None,
+                "wageYoy": yoy(wg, -1)[0] if wg[-1][0] == pay[-1][0] else None,
+                "wageMom": (wg[-1][1] / wg[-2][1] - 1) * 100 if wg[-1][0] == pay[-1][0] else None}
+        cache["jobs"] = jobs
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"jobs: {str(e)[:200]}")
+        jobs = cache.get("jobs")
+        NOTES.append("고용보고서: 수집 실패, 이전 값 유지" if jobs else "고용보고서: 수집 실패")
+
     os.makedirs(os.path.dirname(MACRO_CACHE), exist_ok=True)
     with open(MACRO_CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=1)
@@ -584,7 +604,56 @@ def build_macro(today):
                         f"{mlabel} 근원 CPI는 1년 전보다 {y1:.1f}% 올라 목표보다 {abs(gap):.1f}%p {'높습니다' if gap > 0 else '낮습니다'}."
                         + trend + (" (*작년 같은 달 CPI가 발표되지 않아 앞뒤 달로 추정한 값입니다.)" if est else "") + " 매달 중순 미 노동통계국 발표 후 다음 날 아침 자동으로 반영됩니다."),
         })
-    return kpis, cards, kw, cal, head
+    if jobs:
+        def kn(x, sign=True):  # 천 명 단위 → '6천 명', '6.7만 명'
+            sg = ("+" if x > 0 else "-" if x < 0 else "") if sign else ""
+            a = abs(x)
+            return f"{sg}{a / 10:.1f}만 명" if a >= 10 else f"{sg}{a:.0f}천 명"
+        c, av, pc = jobs["change"], jobs["avg12"], jobs["prevChange"]
+        mlabel = f"{int(jobs['month'][5:7])}월"
+        tone = "bad" if c < 0 else "good" if c >= av * 0.5 else "neutral"
+        dir_ = "up" if c > 0 else "down" if c < 0 else "flat"
+        ur, urp, wy = jobs.get("unrate"), jobs.get("unratePrev"), jobs.get("wageYoy")
+        bits = []
+        if ur is not None:
+            bits.append(f"실업률 {ur:.1f}%" + (f"(전월 {urp:.1f}%)" if urp is not None else ""))
+        if wy is not None:
+            bits.append(f"임금 전년비 {wy:+.1f}%")
+        hist = jobs.get("hist") or [c]
+        lo, hi = min(hist + [0]), max(hist + [0])
+        k = {"label": f"미 고용 ({mlabel})", "value": kn(c), "change": f"직전 12개월 평균 {kn(av)}",
+             "dir": dir_, "tone": tone, "sub": "비농업 일자리 증감 · " + " · ".join(bits + ["BLS/FRED"])}
+        if hi > lo:
+            k["meter"] = {"value": round(c - lo, 1), "min": 0, "max": round(hi - lo, 1), "mark": round(av - lo, 1),
+                          "valueLabel": f"{mlabel} {kn(c)}", "markLabel": f"12개월 평균 {kn(av)}"}
+        kpis.append(k)
+        kw.append({"word": f"{mlabel} 고용", "delta": kn(c) + (f" (실업률 {ur:.1f}%)" if ur is not None else ""), "tone": tone, "source": "BLS"})
+        if c < 0 and av > 0:
+            trend = f"직전 12개월 동안 월평균 {kn(av, False)}씩 늘던 일자리가 {mlabel}에는 {kn(c, False)} 줄어 감소로 돌아섰습니다."
+        elif c < 0:
+            trend = f"{mlabel} 일자리가 {kn(c, False)} 줄었습니다(직전 12개월 월평균 {kn(av)})."
+        elif c < av * 0.5:
+            trend = f"{mlabel} 일자리는 {kn(c, False)} 늘었지만 직전 12개월 월평균({kn(av, False)})의 절반에 못 미쳐 둔화됐습니다."
+        else:
+            trend = f"{mlabel} 일자리가 {kn(c, False)} 늘어 직전 12개월 월평균({kn(av, False)})과 비슷하거나 많았습니다."
+        if pc is not None:
+            trend += f" 직전달 증감은 {kn(pc)}이었습니다."
+        urtxt = ""
+        if ur is not None and urp is not None:
+            urtxt = f" 실업률은 {ur:.1f}%로 전월({urp:.1f}%)보다 " + ("올랐습니다." if ur > urp else "내렸습니다." if ur < urp else "같습니다.")
+        head += f" 고용: {mlabel} 비농업 일자리 {kn(c)}(직전 12개월 평균 {kn(av)})" + (f", 실업률 {ur:.1f}%" if ur is not None else "") + "."
+        cards.append({
+            "section": "macro_jobs", "title": "미국 고용보고서란?",
+            "metrics": [{"label": f"{mlabel} 비농업 일자리", "value": kn(c)},
+                        {"label": "직전 12개월 평균", "value": kn(av)}]
+                       + ([{"label": "실업률", "value": f"{ur:.1f}%"}] if ur is not None else [])
+                       + ([{"label": "시간당 임금 전년비", "value": f"{wy:+.1f}%"}] if wy is not None else []),
+            "verdict": ("미 노동통계국(BLS)이 보통 매달 첫째 금요일에 발표하는 지난달 일자리 통계로, 미국 경기와 금리 방향을 가늠하는 가장 중요한 지표 중 하나입니다. "
+                        "일자리가 크게 줄면 경기 둔화 신호라 금리 인하 기대가 커지고, 많이 늘고 임금이 빠르게 오르면 금리 인상 압력이 됩니다. "
+                        + trend + urtxt
+                        + " 숫자는 발표 뒤 수정될 수 있고, 시장 예상치(컨센서스)는 무료 자료가 없어 넣지 않았습니다. 발표 다음 날 아침 자동으로 반영됩니다."),
+        })
+    return kpis, cards, kw, cal, head.strip()
 
 
 def main():

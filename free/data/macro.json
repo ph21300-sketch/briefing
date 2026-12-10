@@ -27,5 +27,14 @@
   "estimated": true,
   "pce": 3.26111744583808,
   "pceMonth": "2026-10"
+ },
+ "expect": {
+  "bp": 18.9,
+  "likelyBp": 25,
+  "prob": 76,
+  "pre": 4.141,
+  "post": 4.33,
+  "meeting": "2027-01-27",
+  "at": "2026-12-10"
  }
 }

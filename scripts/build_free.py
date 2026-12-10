@@ -410,6 +410,165 @@ def fomc_expectation(meeting_end, meeting_months):
     return {"bp": round(bp, 1), "likelyBp": likely, "prob": round(prob * 100), "pre": round(pre, 3), "post": round(post, 3)}
 
 
+# ── 미 국채 입찰 (10년·20년): 스탑스루 / 테일 ─────────────────────────────────────
+# 낙찰금리(High Yield, TreasuryDirect)와 마감 시각(오후 1시 ET) 시장금리를 비교한다.
+#  - 10년: Yahoo ^TNX(10년물 금리 지수) 오후 1시 값 (신규 발행 달은 근사)
+#  - 20년: 무료 실시간 시세가 없어 재무부 20년 종가(CMT) + (10년·30년의 1시→종가 변화 평균)으로 추정
+AUCTION_TERMS = (("10-Year", "10년물", "^TNX", 0.25), ("20-Year", "20년물", None, 1.0))
+
+
+def ny_intraday(sym, day):
+    import yfinance as yf
+    nxt = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
+    for iv in ("1m", "5m", "15m"):
+        try:
+            h = yf.Ticker(sym).history(start=day, end=nxt, interval=iv)
+            if len(h):
+                c = h["Close"].tz_convert("America/New_York")
+                at1 = c.between_time("09:00", "13:00")
+                if len(at1):
+                    return float(at1.iloc[-1]), float(c.iloc[-1]), iv
+        except Exception as e:  # noqa: BLE001
+            DEBUG.append(f"intraday {sym} {day} {iv}: {str(e)[:100]}")
+    return None
+
+
+PAR_CACHE = {}
+
+
+def par_curve(year):
+    if year not in PAR_CACHE:
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+               f"{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            rows = list(csv.DictReader(io.StringIO(r.read().decode("utf-8", "replace"))))
+        out = {}
+        for row in rows:
+            m, d, y = row["Date"].split("/")
+            out[f"{y}-{m}-{d}"] = row
+        PAR_CACHE[year] = out
+    return PAR_CACHE[year]
+
+
+def treasury_auctions():
+    out = []
+    for t in ("Note", "Bond"):
+        req = urllib.request.Request(f"https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type={t}&days=400",
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            out += json.loads(r.read())
+    res = []
+    for x in out:
+        if x.get("originalSecurityTerm") not in ("10-Year", "20-Year") or x.get("inflationProtected") == "Yes" \
+                or x.get("floatingRate") == "Yes" or not x.get("highYield"):
+            continue
+        tot = float(x.get("subtotalCompetitiveParAwardedInsideOfOfferingAmount") or 0) or None
+        ind = float(x.get("indirectBiddersCompetitiveParAwarded") or 0)
+        res.append({"term": x["originalSecurityTerm"], "date": x["competitiveAuctionCloseDate"][:10],
+                    "cusip": x["cusip"], "reopening": x.get("reopening") == "Yes",
+                    "high": float(x["highYield"]), "btc": float(x.get("bidToCoverRatio") or 0) or None,
+                    "indirect": round(ind / tot * 100, 1) if tot else None})
+    res.sort(key=lambda a: a["date"], reverse=True)
+    return res
+
+
+def evaluate_auction(a, term_cfg):
+    _, _, sym, _ = term_cfg
+    day = a["date"]
+    if sym:
+        r = ny_intraday(sym, day)
+        if not r:
+            return None
+        return {"wi": round(r[0], 3), "method": "^TNX 오후 1시" + ("" if a["reopening"] else " (신규물, 근사)"), "estimated": not a["reopening"]}
+    row = par_curve(int(day[:4])).get(day)
+    tn, ty = ny_intraday("^TNX", day), ny_intraday("^TYX", day)
+    if not row or not row.get("20 Yr") or not tn or not ty:
+        return None
+    adj = ((tn[0] - tn[1]) + (ty[0] - ty[1])) / 2
+    return {"wi": round(float(row["20 Yr"]) + adj, 3), "method": "재무부 20년 종가 + 10·30년 장중 변화로 추정", "estimated": True}
+
+
+def build_auctions(today, cache):
+    store = cache.setdefault("auctions", {})
+    try:
+        aucs = treasury_auctions()
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"treasurydirect: {str(e)[:200]}")
+        NOTES.append("국채 입찰: TreasuryDirect 수집 실패, 이전 값 사용")
+        aucs = store.get("_list", [])
+    else:
+        store["_list"] = aucs[:20]
+    rows, head, kw = [], [], []
+    cur = {}
+    try:
+        pc = par_curve(today.year)
+        if not pc and today.month == 1:
+            pc = par_curve(today.year - 1)
+        last = max(pc)
+        cur = {"10년물": float(pc[last]["10 Yr"]), "20년물": float(pc[last]["20 Yr"]), "asOf": last}
+    except Exception as e:  # noqa: BLE001
+        DEBUG.append(f"par curve: {str(e)[:150]}")
+    for cfg in AUCTION_TERMS:
+        term, name, _, thr = cfg
+        lst = [a for a in aucs if a["term"] == term][:7]
+        if not lst:
+            continue
+        hist_btc = [a["btc"] for a in lst[1:7] if a["btc"]]
+        avg_btc = sum(hist_btc) / len(hist_btc) if hist_btc else None
+        for i, a in enumerate(lst[:4]):
+            key = f"{a['cusip']}_{a['date']}"
+            ev = store.get(key)
+            if not ev:
+                try:
+                    ev = evaluate_auction(a, cfg)
+                except Exception as e:  # noqa: BLE001
+                    DEBUG.append(f"auction {key}: {str(e)[:150]}")
+                    ev = None
+                if ev:
+                    store[key] = ev
+            r = {"term": name, "date": a["date"], "month": f"{int(a['date'][5:7])}월", "high": a["high"],
+                 "btc": a["btc"], "indirect": a["indirect"], "reopening": a["reopening"], "latest": i == 0}
+            if ev:
+                diff = round((a["high"] - ev["wi"]) * 100, 1)
+                if diff > thr:
+                    st, tone = "테일", "bad"
+                elif diff < -thr:
+                    st, tone = "스탑스루", "good"
+                else:
+                    st, tone = ("보합" if not ev["estimated"] else "판단 어려움"), "neutral"
+                r.update({"wi": ev["wi"], "diffBp": diff, "status": st, "tone": tone, "method": ev["method"], "estimated": ev["estimated"]})
+            else:
+                r.update({"status": "기록 없음", "tone": "neutral"})
+            rows.append(r)
+        L = rows[-min(4, len(lst)):][0]
+        if "diffBp" in L:
+            md_ = f"{int(L['date'][5:7])}/{int(L['date'][8:10])}"
+            est = " 추정" if L.get("estimated") else ""
+            what = {"스탑스루": "수요 강함", "테일": "수요 약함"}.get(L["status"], "예상 수준")
+            now_y = f"(현재 {cur[name]:.2f}%)" if name in cur else ""
+            head.append(f"{name}{now_y} {md_} 입찰 {L['status']}({L['diffBp']:+.1f}bp{est}, {what})")
+            kw.append({"word": f"{name} 입찰 {L['month']}", "delta": f"{L['status']} {L['diffBp']:+.1f}bp", "tone": L["tone"],
+                       "source": "TreasuryDirect"})
+        if avg_btc and rows:
+            for r in rows:
+                if r["term"] == name and r["latest"]:
+                    r["btcAvg"] = round(avg_btc, 2)
+    if not rows:
+        return None, "", []
+    card = {
+        "title": "미 국채 입찰 결과 (10년물 · 20년물)",
+        "rows": rows,
+        **({"current": {"10년물": cur["10년물"], "20년물": cur["20년물"],
+                        "asOf": f"{int(cur['asOf'][5:7])}/{int(cur['asOf'][8:10])}"}} if cur else {}),
+        "explain": ("국채 입찰에서 실제 낙찰금리가 마감 직전(오후 1시 ET) 시장금리보다 낮으면 '스탑스루'(사려는 사람이 많아 비싸게 팔림, 수요 강함), "
+                    "높으면 '테일'(금리를 더 얹어 줘야 팔림, 수요 약함)입니다. 테일이 이어지면 장기금리 상승 압력, 스탑스루는 하락 요인으로 봅니다. "
+                    "10년물은 매달 둘째 주, 20년물은 매달 셋째 주 무렵 입찰합니다. 응찰률(bid-to-cover)이 높고 해외 수요(간접 응찰) 비중이 클수록 수요가 강합니다."),
+        "source": "낙찰금리·응찰률: TreasuryDirect. 현재 금리: 재무부 일별 국채금리(전 영업일). 비교 금리: 10년물 Yahoo ^TNX 오후 1시, 20년물은 무료 실시간 시세가 없어 재무부 종가로 추정(±1bp 이내는 '판단 어려움').",
+    }
+    return card, ("국채 입찰: " + ", ".join(head) + ".") if head else "", kw
+
+
 def build_macro(today):
     try:
         cache = json.load(open(MACRO_CACHE, encoding="utf-8"))
@@ -500,6 +659,8 @@ def build_macro(today):
         DEBUG.append(f"jobs: {str(e)[:200]}")
         jobs = cache.get("jobs")
         NOTES.append("고용보고서: 수집 실패, 이전 값 유지" if jobs else "고용보고서: 수집 실패")
+
+    auction_card, auction_head, auction_kw = build_auctions(today, cache)
 
     os.makedirs(os.path.dirname(MACRO_CACHE), exist_ok=True)
     with open(MACRO_CACHE, "w", encoding="utf-8") as f:
@@ -653,7 +814,10 @@ def build_macro(today):
                         + trend + urtxt
                         + " 숫자는 발표 뒤 수정될 수 있고, 시장 예상치(컨센서스)는 무료 자료가 없어 넣지 않았습니다. 발표 다음 날 아침 자동으로 반영됩니다."),
         })
-    return kpis, cards, kw, cal, head.strip()
+    if auction_head:
+        head += " " + auction_head
+    kw += auction_kw
+    return kpis, cards, kw, cal, head.strip(), auction_card
 
 
 def main():
@@ -684,7 +848,7 @@ def main():
     if "나스닥 100" in by and "TQQQ" in by and by["나스닥 100"].get("_pct") is not None and by["TQQQ"].get("_pct") is not None:
         by["나스닥 100"]["sub"] += f" · TQQQ {by['TQQQ']['_pct']:+.2f}% vs NDX {by['나스닥 100']['_pct']:+.2f}%"
 
-    mk, mcards, mkw, mcal, mhead = build_macro(now.date())
+    mk, mcards, mkw, mcal, mhead, mauction = build_macro(now.date())
     kpis += mk
 
     items = fetch_news()
@@ -730,6 +894,7 @@ def main():
         "keywords": kw,
         "kpis": kpis,
         "valuations": mcards,
+        **({"auctions": mauction} if mauction else {}),
         "calendar": mcal,
         "sections": sections,
         "notes": ["무료 자동판: AI 요약·판단 없이 시세(Yahoo/Stooq), 기준금리·근원 CPI(FRED), RSS 제목만 모읍니다. FOMC 확률·PBR 등은 포함하지 않습니다.",

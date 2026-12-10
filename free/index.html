@@ -87,6 +87,7 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .tile .pair .pv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .tile .pair .ph { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
 .tile .pair .pb { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.88rem; white-space: nowrap; }
+.tile .pair .pi { font-size: 0.74rem; color: var(--muted); font-family: var(--font-num); }
 .tile .pair .ps { font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
 .tile .sub { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 .tile.textonly .val { font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; line-height: 1.45; }
@@ -269,6 +270,7 @@ footer { font-size: 0.7rem; color: var(--muted); }
         if (p.bp) v.append(el("span", "pb " + toneCls(p.tone, null), p.bp));
         v.append(el("span", "ps " + toneCls(p.tone, null), p.status));
         row.append(v);
+        if (p.indirect) row.append(el("span", "pi", p.indirect));
         box.append(row);
       }
       t.append(box);
@@ -389,17 +391,18 @@ footer { font-size: 0.7rem; color: var(--muted); }
       box.append(big);
       const meta = "낙찰 " + L.high.toFixed(3) + "%" + (L.wi != null ? " vs 1시 시장 " + L.wi.toFixed(3) + "%" : "") +
         (L.btc ? " · 응찰률 " + L.btc.toFixed(2) + "배" + (L.btcAvg ? "(최근 평균 " + L.btcAvg.toFixed(2) + ")" : "") : "") +
-        (L.indirect != null ? " · 해외(간접) " + L.indirect.toFixed(1) + "%" : "");
+        (L.indirect != null ? " · 간접입찰 " + L.indirect.toFixed(1) + "%" : "");
       box.append(el("div", "auc-meta", meta));
       if (L.method) box.append(el("div", "auc-meta", "비교 기준: " + L.method));
       const tb = el("table"); const hr = el("tr");
-      for (const x of ["월", "낙찰금리", "결과", "차이", "응찰률"]) hr.append(el("th", null, x));
+      for (const x of ["월", "낙찰금리", "결과", "차이", "응찰률", "간접입찰"]) hr.append(el("th", null, x));
       tb.append(hr);
       for (const r of rs) {
         const tr = el("tr");
         tr.append(el("td", null, r.month), el("td", null, r.high.toFixed(3) + "%"), el("td", "s " + toneCls(r.tone, null), r.status),
           el("td", toneCls(r.tone, null), r.diffBp != null ? (r.diffBp > 0 ? "+" : "") + r.diffBp.toFixed(1) + "bp" : "–"),
-          el("td", null, r.btc ? r.btc.toFixed(2) : "–"));
+          el("td", null, r.btc ? r.btc.toFixed(2) : "–"),
+          el("td", null, r.indirect != null ? r.indirect.toFixed(1) + "%" : "–"));
         tb.append(tr);
       }
       box.append(tb);

@@ -344,7 +344,70 @@ def next_fomc(today):
     meetings.sort()
     up = [m for m in meetings if m[1] >= today]
     past = [m for m in meetings if m[1] < today]
-    return (up[0] if up else None), (past[-1] if past else None)
+    months = {(a.year, a.month) for a, b, _ in meetings} | {(b.year, b.month) for a, b, _ in meetings}
+    return (up[0] if up else None), (past[-1] if past else None), months
+
+
+ZQ_CODES = "FGHJKMNQUVXZ"
+
+
+def zq_implied(year, month):
+    """30일 연방기금 선물(ZQ) 가격 → 그 달 평균 실효금리 예상(%) = 100 - 가격."""
+    raw_sym = f"ZQ{ZQ_CODES[month - 1]}{year % 100:02d}.CBT"
+    try:
+        import yfinance as yf  # GitHub Actions에서 pip로 설치
+        c = [x for x in yf.Ticker(raw_sym).history(period="5d")["Close"].tolist() if x == x]
+        if c:
+            return 100 - float(c[-1])
+    except Exception as e0:  # noqa: BLE001
+        DEBUG.append(f"ZQ yfinance {raw_sym}: {str(e0)[:120]}")
+    sym = urllib.parse.quote(raw_sym)
+    last = None
+    for host in ("query1", "query2"):
+        try:
+            req = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d",
+                                         headers={"User-Agent": "Mozilla/5.0"})  # 긴 브라우저 UA는 429가 잦음
+            with urllib.request.urlopen(req, timeout=25) as r:
+                res = json.loads(r.read())["chart"]["result"][0]
+            px = res["meta"].get("regularMarketPrice")
+            if not px:
+                px = [c for c in res["indicators"]["quote"][0]["close"] if c][-1]
+            return 100 - float(px)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"ZQ {year}-{month}: {str(last)[:120]}")
+
+
+def fomc_expectation(meeting_end, meeting_months):
+    """CME FedWatch와 같은 방식: 회의 달 선물과 앞/뒤 달(회의 없는 달) 선물로
+    회의 직전·직후 금리를 구해 예상 변화폭(bp)을 계산한다."""
+    import calendar
+    y, m = meeting_end.year, meeting_end.month
+    n = calendar.monthrange(y, m)[1]
+    d = meeting_end.day  # 결정은 회의 다음 날부터 적용 → d일은 이전 금리
+    nxt = (y + (m == 12), m % 12 + 1)
+    prv = (y - (m == 1), (m - 2) % 12 + 1)
+    avg = zq_implied(y, m)
+    if d >= n:
+        pre, post = avg, zq_implied(*nxt)
+    elif d / n >= 0.5 and nxt not in meeting_months:
+        post = zq_implied(*nxt)
+        pre = (avg - post * (n - d) / n) / (d / n)
+    elif prv not in meeting_months:
+        pre = zq_implied(*prv)
+        post = (avg - pre * d / n) / ((n - d) / n)
+    elif nxt not in meeting_months:
+        post = zq_implied(*nxt)
+        pre = (avg - post * (n - d) / n) / (d / n)
+    else:
+        raise RuntimeError("앞뒤 달 모두 회의")
+    bp = (post - pre) * 100
+    k = int(abs(bp) // 25)
+    p = (abs(bp) - 25 * k) / 25  # 25bp 한 단계 더 움직일 확률
+    sign = 1 if bp >= 0 else -1
+    likely = sign * 25 * (k + 1) if p >= 0.5 else sign * 25 * k
+    prob = p if p >= 0.5 else 1 - p
+    return {"bp": round(bp, 1), "likelyBp": likely, "prob": round(prob * 100), "pre": round(pre, 3), "post": round(post, 3)}
 
 
 def build_macro(today):
@@ -375,11 +438,17 @@ def build_macro(today):
         fed = cache.get("fed")
         NOTES.append("기준금리: FRED 수집 실패, 이전 값 유지" if fed else "기준금리: 수집 실패")
     try:
-        nf, lf = next_fomc(today)
+        nf, lf, months = next_fomc(today)
         if nf:
             cache["nextFomc"] = {"start": nf[0].isoformat(), "end": nf[1].isoformat(), "sep": nf[2]}
         if lf:
             cache["lastFomc"] = {"start": lf[0].isoformat(), "end": lf[1].isoformat()}
+        if nf:
+            try:
+                cache["expect"] = {**fomc_expectation(nf[1], months), "meeting": nf[1].isoformat(), "at": today.isoformat()}
+            except Exception as e:  # noqa: BLE001
+                DEBUG.append(f"fed futures: {str(e)[:200]}")
+                NOTES.append("기준금리 선물(시장 예상) 수집 실패")
     except Exception as e:  # noqa: BLE001
         DEBUG.append(f"fomc calendar: {str(e)[:200]}")
     nf = cache.get("nextFomc")
@@ -424,6 +493,11 @@ def build_macro(today):
         nf_txt = f"{md(a)}~{md(b)}" if a != b else md(a)
         cal.append({"date": a[5:7] + "/" + a[8:10], "event": f"FOMC 회의 ({nf_txt}{', 경제전망 발표' if nf.get('sep') else ''})"})
 
+    head = ""
+    ex = cache.get("expect")
+    if not (nf and ex and ex.get("meeting") == nf["end"] and (today - dt.date.fromisoformat(ex["at"])).days <= 3):
+        ex = None
+
     if fed:
         rng = f"{fed['lower']:.2f}~{fed['upper']:.2f}%"
         bp, cd = fed["lastChangeBp"], fed["lastChange"]
@@ -441,6 +515,15 @@ def build_macro(today):
             change = "동결" + (f" (마지막 변경 {cd[:4]}/{md(cd)})" if cd else "")
             dir_, tone = "flat", "neutral"
         sub = f"목표 범위 · {md(fed['asOf'])} 기준 · FRED" + (f" · 다음 FOMC {nf_txt}" if nf_txt else "")
+        move = new_rng = None
+        if ex:
+            lb, pr = ex["likelyBp"], ex["prob"]
+            move = f"+{lb}bp 인상 {pr}%" if lb > 0 else f"{lb}bp 인하 {pr}%" if lb < 0 else f"동결 {pr}%"
+            if not pending:
+                new_rng = f"{fed['lower'] + lb / 100:.2f}~{fed['upper'] + lb / 100:.2f}%"
+            sub += f" · 시장 예상 {move}"
+            head = (f"기준금리: 다음 FOMC({nf_txt}) {move}"
+                    + (f" → {new_rng}" if new_rng else f", 예상 금리 {ex['post']:.2f}%") + " (선물 기준).")
         k = {"label": "미 기준금리", "value": rng, "change": change, "dir": dir_, "tone": tone, "sub": sub}
         if fed["yearHigh"] > fed["yearLow"]:
             k["range52"] = {"low": fed["yearLow"], "high": fed["yearHigh"], "avg": round(fed["yearAvg"], 3), "current": fed["upper"],
@@ -448,6 +531,9 @@ def build_macro(today):
                             "avgLabel": f"{fed['yearAvg']:.2f}%", "currentLabel": f"{fed['upper']:.2f}%"}
         kpis.append(k)
         kw.append({"word": "기준금리", "delta": rng, "tone": tone, "source": "FRED"})
+        if ex:
+            kw.append({"word": f"FOMC {md(nf['end'])} 예상", "delta": move + (f" → {new_rng}" if new_rng else ""),
+                       "tone": "bad" if ex["likelyBp"] > 0 else "good" if ex["likelyBp"] < 0 else "neutral", "source": "연방기금 선물"})
         if pending:
             now_txt = (f"FRED 자료는 {md(fed['asOf'])} 기준 {rng}이며, {md(lf['start'])}~{md(lf['end'])} FOMC 결정은 "
                        "적용일 다음 날 자료에 반영됩니다(뉴스 탭의 기준금리·FOMC 기사 참고).")
@@ -459,10 +545,16 @@ def build_macro(today):
             "section": "macro_fed", "title": "미국 기준금리란?",
             "metrics": [{"label": "현재 목표 범위", "value": rng},
                         {"label": "1년 범위", "value": f"{fed['yearLow']:.2f}~{fed['yearHigh']:.2f}%"}]
-                       + ([{"label": "다음 FOMC", "value": nf_txt}] if nf_txt else []),
+                       + ([{"label": "다음 FOMC", "value": nf_txt}] if nf_txt else [])
+                       + ([{"label": "시장 예상", "value": move + (f" → {new_rng}" if new_rng else f" (예상 금리 {ex['post']:.2f}%)")}] if ex else []),
             "verdict": ("연준(Fed)이 FOMC 회의(1년 8번)에서 정하는 은행 간 초단기 금리(연방기금금리)의 목표 범위입니다. "
                         "올리면 대출·채권 금리가 함께 오르기 쉬워 주식·장기채(TMF)에 부담이고, 내리면 반대입니다. "
-                        + now_txt + " 회의가 끝나면 다음 날 아침 자동으로 반영됩니다."),
+                        + now_txt
+                        + ((f" 연방기금 선물 가격으로 계산하면 {nf_txt} 회의에서 "
+                            + (f"{abs(ex['likelyBp'])}bp {'인상' if ex['likelyBp'] > 0 else '인하'}" if ex["likelyBp"] else "동결")
+                            + f" 가능성이 {ex['prob']}%로 가장 높고, 회의 뒤 평균 금리는 {ex['post']:.2f}%로 예상됩니다"
+                            "(CME FedWatch와 같은 계산법이며 매일 바뀝니다).") if ex else "")
+                        + " 회의가 끝나면 다음 날 아침 자동으로 반영됩니다."),
         })
 
     if cpi:
@@ -492,7 +584,7 @@ def build_macro(today):
                         f"{mlabel} 근원 CPI는 1년 전보다 {y1:.1f}% 올라 목표보다 {abs(gap):.1f}%p {'높습니다' if gap > 0 else '낮습니다'}."
                         + trend + (" (*작년 같은 달 CPI가 발표되지 않아 앞뒤 달로 추정한 값입니다.)" if est else "") + " 매달 중순 미 노동통계국 발표 후 다음 날 아침 자동으로 반영됩니다."),
         })
-    return kpis, cards, kw, cal
+    return kpis, cards, kw, cal, head
 
 
 def main():
@@ -523,7 +615,7 @@ def main():
     if "나스닥 100" in by and "TQQQ" in by and by["나스닥 100"].get("_pct") is not None and by["TQQQ"].get("_pct") is not None:
         by["나스닥 100"]["sub"] += f" · TQQQ {by['TQQQ']['_pct']:+.2f}% vs NDX {by['나스닥 100']['_pct']:+.2f}%"
 
-    mk, mcards, mkw, mcal = build_macro(now.date())
+    mk, mcards, mkw, mcal, mhead = build_macro(now.date())
     kpis += mk
 
     items = fetch_news()
@@ -556,7 +648,7 @@ def main():
         return f"{short_name} {k['change'] if k['_bp'] is None else k['value'][:-2] + '%(' + k['change'] + ')'}"
     parts = [p for p in (part("S&P 500", "S&P 500"), part("나스닥 100", "나스닥 100"), part("미 국채 30년물", "미 30년물"),
                          part("TMF", "TMF"), part("코스피", "코스피")) if p]
-    headline = "(자동 요약) " + ", ".join(parts) + "."
+    headline = "(자동 요약) " + ", ".join(parts) + "." + (" " + mhead if mhead else "")
 
     for k in kpis:
         for f in ("_pct", "_bp", "_v"):

@@ -816,6 +816,19 @@ def build_macro(today):
         })
     if auction_head:
         head += " " + auction_head
+    if auction_card:
+        pairs = []
+        for t in ("10년물", "20년물"):
+            L = next((r for r in auction_card["rows"] if r["term"] == t and r["latest"]), None)
+            if not L:
+                continue
+            bp = f"{L['diffBp']:+.1f}bp" + ("*" if L.get("estimated") else "") if L.get("diffBp") is not None else ""
+            pairs.append({"name": f"{t} {L['month']}", "status": L["status"], "bp": bp, "tone": L["tone"]})
+        if pairs:
+            cur = auction_card.get("current") or {}
+            kpis.append({"label": "미 국채 입찰", "pairs": pairs,
+                         "sub": "낙찰 vs 오후 1시 시장금리" + (" · *추정" if any("*" in x["bp"] for x in pairs) else "")
+                                + (f" · 현재 10Y {cur['10년물']:.2f}% · 20Y {cur['20년물']:.2f}%" if cur else "")})
     kw += auction_kw
     return kpis, cards, kw, cal, head.strip(), auction_card
 

@@ -81,6 +81,12 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .tile .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
 .tile .val { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .tile .chg { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 500; }
+.tile .pairs { display: flex; flex-direction: column; gap: 4px; margin: 2px 0; }
+.tile .pair { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; text-align: left; font-size: 0.84rem; }
+.tile .pair .pn { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+.tile .pair .ps { font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+@media (max-width: 900px) { .tile .pair { grid-template-columns: 1fr auto; gap: 0 6px; } .tile .pair .pn { grid-column: 1 / -1; } }
+.tile .pair .pb { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .tile .sub { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 .tile.textonly .val { font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; line-height: 1.45; }
 .meter { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
@@ -251,6 +257,16 @@ footer { font-size: 0.7rem; color: var(--muted); }
     t.append(el("span", "lbl", k.label));
     if (k.value) t.append(el("span", "val", k.value));
     else if (k.text) t.append(el("span", "val " + dirCls(k.dir), k.text));
+    if (Array.isArray(k.pairs)) {
+      // 국채 입찰 요약: 만기별 한 줄 (스탑스루 = 빨강, 테일 = 파랑)
+      const box = el("div", "pairs");
+      for (const p of k.pairs) {
+        const row = el("div", "pair");
+        row.append(el("span", "pn", p.name), el("span", "ps " + toneCls(p.tone, null), p.status), el("span", "pb " + toneCls(p.tone, null), p.bp || ""));
+        box.append(row);
+      }
+      t.append(box);
+    }
     if (k.change) t.append(el("span", "chg " + toneCls(k.tone, k.dir), arrow(k.dir) + k.change));
     if (k.sub) t.append(el("span", "sub", k.sub));
     const r = k.range52;

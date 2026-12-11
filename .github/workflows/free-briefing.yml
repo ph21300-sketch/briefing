@@ -2,7 +2,8 @@ name: free-briefing
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 매일 07:30 KST
+    - cron: "12 21 * * *"   # 매일 06:12 KST (미국 장 마감 직후)
+    - cron: "42 23 * * *"   # 08:42 KST 예비 실행 (첫 실행이 늦거나 실패했을 때 보완)
   workflow_dispatch:
   push:
     branches: [main]
@@ -45,7 +46,7 @@ jobs:
       - name: Phone notification (ntfy)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        if: ${{ env.NTFY_TOPIC != '' && github.event_name != 'push' }}
+        if: ${{ env.NTFY_TOPIC != '' && github.event_name != 'push' && github.event.schedule != '42 23 * * *' }}
         run: |
           curl -fsS -H "Click: https://ph21300-sketch.github.io/briefing/free/" \
             --data-binary "$(cat free/data/last_message.txt) https://ph21300-sketch.github.io/briefing/free/" \

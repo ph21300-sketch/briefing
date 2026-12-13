@@ -1,11 +1,11 @@
 {
- "at": "2026-12-13T09:44:40.524793+09:00",
+ "at": "2026-12-14T07:20:27.718086+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 106건"
+  "한국경제 RSS 63건"
  ],
  "debug": [
-  "hankyung items=106 sample=[('“이자 따박따박 받았는데” 서학개미 비명', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE0xRkJ5b0l', '2026-12-11T02:22:00+00:00'), ('\"노후에 쓰려고 1억 모아놨는데…\" 20년 뒤 현실에 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PV0dFc2R', '2026-12-13T00:00:09+00:00'), ('유가가 진정시킨 AI 매도세…엔비디아·마이크론, 반등 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LY05JR1Y', '2026-12-11T16:35:24+00:00')]"
+  "hankyung items=63 sample=[(\"미래기금, '국채 조달금리' 웃도는 수익률 목표로\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OcERHeUV', '2026-12-13T09:19:32+00:00'), ('\"美 추가 긴축, 채권값에 이미 반영…지금은 5년물 투', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZZk5sSk5', '2026-12-13T09:26:31+00:00'), ('\"포퓰리즘에 글로벌 재정위기 올 수도…내년 佛대선이 시', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE80X0VGUWt', '2026-12-13T08:52:40+00:00')]"
  ]
 }

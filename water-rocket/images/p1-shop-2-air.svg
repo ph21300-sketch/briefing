@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="960" viewBox="0 0 940 960" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif">
+<rect width="940" height="960" fill="#f2f4f7"/>
+<rect width="940" height="64" fill="#fff"/>
+<rect x="30" y="14" width="880" height="36" rx="18" fill="#f1f3f5" stroke="#ddd"/>
+<circle cx="54" cy="32" r="8" fill="none" stroke="#888" stroke-width="2.5"/><line x1="60" y1="38" x2="66" y2="44" stroke="#888" stroke-width="2.5"/>
+<text x="76" y="37" font-size="14" fill="#555">물로켓 준비물 ② 공기 · 연결 · 발사대</text>
+<text x="30" y="100" font-size="22" font-weight="800" fill="#111">② 공기 · 연결부 · 발사대 재료</text>
+<text x="30" y="126" font-size="12.5" fill="#888">※ 직접 그린 쇼핑 화면 예시입니다. 실제 스크린샷이 아니며, 가격은 2026년 12월 무렵 대략적인 시세(배송비 별도)라서 달라질 수 있어요.</text>
+<g transform="translate(30,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="30" y="40" width="70" height="50" rx="6" fill="#ff8c1a"/><rect x="22" y="50" width="20" height="30" rx="3" fill="#ffb347" stroke="#c96a00"/><rect x="100" y="52" width="16" height="26" fill="#bbb" stroke="#777"/><line x1="102" y1="52" x2="102" y2="78" stroke="#777"/><line x1="106" y1="52" x2="106" y2="78" stroke="#777"/><line x1="110" y1="52" x2="110" y2="78" stroke="#777"/><line x1="114" y1="52" x2="114" y2="78" stroke="#777"/><text x="65" y="110" font-size="11" text-anchor="middle" fill="#333">암 (칼라 + 암나사)</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">원터치 '암' 커넥터 (1/2" 암나사형)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">칼라를 당기면 풀리는 쪽 (발사대·단 연결부)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원/개</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 4개 (발사대1·1단1·2단1·여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">1/2 female thread quick connector</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#15</text>
+</g>
+<g transform="translate(480,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="20" y="56" width="40" height="18" rx="3" fill="#ff8c1a"/><circle cx="20" cy="65" r="6" fill="#333"/><polygon points="60,48 76,48 82,65 76,82 60,82 54,65" fill="#ffb347" stroke="#c96a00"/><rect x="82" y="54" width="30" height="22" fill="#bbb" stroke="#777"/><line x1="85" y1="54" x2="85" y2="76" stroke="#777"/><line x1="90" y1="54" x2="90" y2="76" stroke="#777"/><line x1="95" y1="54" x2="95" y2="76" stroke="#777"/><line x1="100" y1="54" x2="100" y2="76" stroke="#777"/><line x1="105" y1="54" x2="105" y2="76" stroke="#777"/><line x1="110" y1="54" x2="110" y2="76" stroke="#777"/><text x="65" y="110" font-size="11" text-anchor="middle" fill="#333">수 니플 (수나사)</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">원터치 '수 니플' (1/2" 수나사형)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">각 단의 노즐이 되는 쪽</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원/개</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 4개 (각 단 1 + 여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">1/2 male thread nipple connector</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#16</text>
+</g>
+<g transform="translate(30,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="58" y="20" width="14" height="30" fill="#b8b8b8" stroke="#777"/>
+<rect x="56" y="14" width="18" height="8" rx="2" fill="#333"/>
+<path d="M50 50 L80 50 L76 100 L54 100 Z" fill="#222"/>
+<rect x="44" y="100" width="42" height="8" rx="3" fill="#222"/>
+<rect x="52" y="34" width="26" height="6" fill="#999"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">튜브리스 밸브 (슈레더/자동차형)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">2·3단과 발사대에 공기 넣는 구멍</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~4,000원 (4개)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 4개 (여분 포함)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">tubeless valve schrader</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#17</text>
+</g>
+<g transform="translate(480,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="58" y="18" width="10" height="90" fill="#444"/>
+<rect x="40" y="12" width="46" height="8" rx="3" fill="#222"/>
+<rect x="30" y="106" width="66" height="8" rx="3" fill="#222"/>
+<circle cx="80" cy="78" r="14" fill="#fff" stroke="#333" stroke-width="2"/>
+<path d="M80 78 L88 70" stroke="#d00" stroke-width="2"/>
+<path d="M68 100 C100 110 115 90 118 60" stroke="#222" stroke-width="3" fill="none"/></g>
+<rect x="178" y="16" width="44" height="22" rx="11" fill="#346aff"/>
+<text x="200.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">쿠팡</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">게이지 달린 자전거 펌프</text>
+<text x="178" y="84" font-size="12.5" fill="#666">최대 160psi(11bar) 이상, 압력계 필수</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">15,000~30,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">자전거 펌프 게이지</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#18</text>
+</g>
+<g transform="translate(30,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="30" cy="45" r="6" fill="none" stroke="#222" stroke-width="3"/><circle cx="54" cy="45" r="8" fill="none" stroke="#222" stroke-width="3"/><circle cx="78" cy="45" r="10" fill="none" stroke="#222" stroke-width="3"/><circle cx="102" cy="45" r="6" fill="none" stroke="#222" stroke-width="3"/><circle cx="30" cy="73" r="8" fill="none" stroke="#222" stroke-width="3"/><circle cx="54" cy="73" r="10" fill="none" stroke="#222" stroke-width="3"/><circle cx="78" cy="73" r="6" fill="none" stroke="#222" stroke-width="3"/><circle cx="102" cy="73" r="8" fill="none" stroke="#222" stroke-width="3"/><rect x="18" y="20" width="96" height="88" rx="6" fill="none" stroke="#999" stroke-dasharray="4 3"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">고무 O링·와셔 세트</text>
+<text x="178" y="84" font-size="12.5" fill="#666">여러 규격 모음 (밀봉 보강)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000~5,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1박스</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">o-ring kit nitrile</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#19</text>
+</g>
+<g transform="translate(480,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="15" y="40" width="100" height="18" rx="4" fill="#d9d9d9" stroke="#888"/>
+<rect x="15" y="68" width="60" height="18" rx="4" fill="#d9d9d9" stroke="#888"/>
+<path d="M85 66 L105 66 L105 100 L87 100 L87 86 L85 86 Z" fill="#cfcfcf" stroke="#888"/>
+<rect x="30" y="94" width="22" height="16" rx="3" fill="#bdbdbd" stroke="#888"/></g>
+<rect x="178" y="16" width="96" height="22" rx="11" fill="#5a4632"/>
+<text x="226.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">동네 철물점</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">수도용 PVC 15A 부속 세트</text>
+<text x="178" y="84" font-size="12.5" fill="#666">파이프·T·엘보·유니온·소켓·플러그·캡</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">6,000~10,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1세트</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">PVC 15A 유니온, 수나사 플러그</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#20</text>
+</g>
+<g transform="translate(30,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="65" cy="65" r="30" fill="#fff" stroke="#999" stroke-width="2"/><circle cx="65" cy="65" r="12" fill="#eee" stroke="#999"/><text x="65" y="112" font-size="11" text-anchor="middle">테프론 테이프</text></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">테프론 테이프 (배관용)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">나사 부분 공기 새는 것 방지</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">테프론 테이프</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#21</text>
+</g>
+<g transform="translate(480,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="65" cy="62" r="30" fill="#f5e6c8" stroke="#a38150"/><path d="M40 40 Q65 62 90 85" stroke="#a38150" fill="none"/><path d="M46 40 Q65 63 84 85" stroke="#a38150" fill="none"/><path d="M52 40 Q65 64 78 85" stroke="#a38150" fill="none"/><path d="M58 40 Q65 65 72 85" stroke="#a38150" fill="none"/><path d="M64 40 Q65 66 66 85" stroke="#a38150" fill="none"/><path d="M90 80 C110 95 100 110 122 115" stroke="#a38150" stroke-width="2" fill="none"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">발사용 끈 (노끈)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">10m 이상, 멀리서 발사</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">노끈</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#22</text>
+</g>
+</svg>

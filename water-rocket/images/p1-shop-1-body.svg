@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1530" viewBox="0 0 940 1530" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif">
+<rect width="940" height="1530" fill="#f2f4f7"/>
+<rect width="940" height="64" fill="#fff"/>
+<rect x="30" y="14" width="880" height="36" rx="18" fill="#f1f3f5" stroke="#ddd"/>
+<circle cx="54" cy="32" r="8" fill="none" stroke="#888" stroke-width="2.5"/><line x1="60" y1="38" x2="66" y2="44" stroke="#888" stroke-width="2.5"/>
+<text x="76" y="37" font-size="14" fill="#555">물로켓 준비물 ① 몸체 · 날개 · 낙하산</text>
+<text x="30" y="100" font-size="22" font-weight="800" fill="#111">① 몸체 · 날개 · 낙하산 재료</text>
+<text x="30" y="126" font-size="12.5" fill="#888">※ 직접 그린 쇼핑 화면 예시입니다. 실제 스크린샷이 아니며, 가격은 2026년 12월 무렵 대략적인 시세(배송비 별도)라서 달라질 수 있어요.</text>
+<g transform="translate(30,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><g>
+<rect x="56" y="10.0" width="18" height="10" rx="2" fill="#c0392b"/>
+<path d="M58 20.0 L72 20.0 L72 28.0 Q92 40.0 92 60.0 L92 118 Q92 124 86 124 L44 124 Q38 124 38 118 L38 60.0 Q38 40.0 58 28.0 Z" fill="#9fd3f0" stroke="#5aa9d6" stroke-width="2"/>
+<rect x="38" y="79.0" width="54" height="20" fill="#d62d2d"/>
+<path d="M44 124 Q50 116 56 124 Q62 116 68 124 Q74 116 80 124 Q86 116 92 124" fill="none" stroke="#5aa9d6" stroke-width="2"/>
+</g></g>
+<rect x="178" y="16" width="96" height="22" rx="11" fill="#1f8a4c"/>
+<text x="226.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">마트·편의점</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">탄산음료 PET병 2L</text>
+<text x="178" y="84" font-size="12.5" fill="#666">콜라·사이다 병 (1단 몸체 + 어댑터용)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,500~3,500원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개 (몸체1·어댑터1·여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">콜라 2L, 사이다 2L</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#1</text>
+</g>
+<g transform="translate(480,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><g>
+<rect x="56" y="16.0" width="18" height="10" rx="2" fill="#c0392b"/>
+<path d="M58 26.0 L72 26.0 L72 34.0 Q92 46.0 92 66.0 L92 118 Q92 124 86 124 L44 124 Q38 124 38 118 L38 66.0 Q38 46.0 58 34.0 Z" fill="#b8f0c8" stroke="#5aa9d6" stroke-width="2"/>
+<rect x="38" y="82.0" width="54" height="20" fill="#1c9c4a"/>
+<path d="M44 124 Q50 116 56 124 Q62 116 68 124 Q74 116 80 124 Q86 116 92 124" fill="none" stroke="#5aa9d6" stroke-width="2"/>
+</g></g>
+<rect x="178" y="16" width="96" height="22" rx="11" fill="#1f8a4c"/>
+<text x="226.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">마트·편의점</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">탄산음료 PET병 1.5L</text>
+<text x="178" y="84" font-size="12.5" fill="#666">콜라·사이다 병 (2단 몸체 + 어댑터용)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~3,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개 (몸체1·어댑터1·여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">사이다 1.5L</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#2</text>
+</g>
+<g transform="translate(30,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><g>
+<rect x="56" y="28.0" width="18" height="10" rx="2" fill="#c0392b"/>
+<path d="M58 38.0 L72 38.0 L72 46.0 Q92 58.0 92 78.0 L92 118 Q92 124 86 124 L44 124 Q38 124 38 118 L38 78.0 Q38 58.0 58 46.0 Z" fill="#bfe6ff" stroke="#5aa9d6" stroke-width="2"/>
+<rect x="38" y="88.0" width="54" height="20" fill="#2b6fd6"/>
+<path d="M44 124 Q50 116 56 124 Q62 116 68 124 Q74 116 80 124 Q86 116 92 124" fill="none" stroke="#5aa9d6" stroke-width="2"/>
+</g></g>
+<rect x="178" y="16" width="96" height="22" rx="11" fill="#1f8a4c"/>
+<text x="226.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">마트·편의점</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">탄산음료 PET병 500mL</text>
+<text x="178" y="84" font-size="12.5" fill="#666">콜라·탄산수 병 (3단 몸체 + 노즈콘용)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,500~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개 (몸체1·노즈콘1·여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">콜라 500ml</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#3</text>
+</g>
+<g transform="translate(480,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="20" y="25" width="90" height="80" fill="#e8fbff" stroke="#6aa"/><line x1="24" y1="28" x2="24" y2="102" stroke="#9cc" stroke-width="1"/><line x1="31" y1="28" x2="31" y2="102" stroke="#9cc" stroke-width="1"/><line x1="38" y1="28" x2="38" y2="102" stroke="#9cc" stroke-width="1"/><line x1="45" y1="28" x2="45" y2="102" stroke="#9cc" stroke-width="1"/><line x1="52" y1="28" x2="52" y2="102" stroke="#9cc" stroke-width="1"/><line x1="59" y1="28" x2="59" y2="102" stroke="#9cc" stroke-width="1"/><line x1="66" y1="28" x2="66" y2="102" stroke="#9cc" stroke-width="1"/><line x1="73" y1="28" x2="73" y2="102" stroke="#9cc" stroke-width="1"/><line x1="80" y1="28" x2="80" y2="102" stroke="#9cc" stroke-width="1"/><line x1="87" y1="28" x2="87" y2="102" stroke="#9cc" stroke-width="1"/><line x1="94" y1="28" x2="94" y2="102" stroke="#9cc" stroke-width="1"/><line x1="101" y1="28" x2="101" y2="102" stroke="#9cc" stroke-width="1"/><text x="65" y="122" font-size="11" text-anchor="middle">3mm 골판지판</text></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">PP 골판지판 (플라베니아)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">3mm 두께, 날개(핀) 재료</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 2장</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">PP 골판지, 플라베니아</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#4</text>
+</g>
+<g transform="translate(30,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="18" y="35" width="94" height="60" fill="#fafafa" stroke="#999" stroke-width="2"/><path d="M18 35 L28 27 L122 27 L112 35 Z" fill="#eee" stroke="#999"/><path d="M112 35 L122 27 L122 87 L112 95 Z" fill="#ddd" stroke="#999"/><text x="65" y="70" font-size="12" text-anchor="middle" fill="#666">5mm</text></g>
+<rect x="178" y="16" width="44" height="22" rx="11" fill="#346aff"/>
+<text x="200.0" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">쿠팡</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">포맥스판 5mm (PVC 폼보드)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">단 연결부 받침판, A4 크기</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000~6,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1장</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">포맥스 5mm A4</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#5</text>
+</g>
+<g transform="translate(480,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="65" cy="65" r="40" fill="#8a8a8a"/><circle cx="65" cy="65" r="20" fill="#fff" stroke="#bbb"/>
+<path d="M100 82 L122 92 L118 100 L96 90 Z" fill="#8a8a8a"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">덕트테이프 (청테이프)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">몸체 결합·보강용</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">덕트테이프</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#6</text>
+</g>
+<g transform="translate(30,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="65" cy="65" r="40" fill="#222"/><circle cx="65" cy="65" r="20" fill="#fff" stroke="#bbb"/>
+<path d="M100 82 L122 92 L118 100 L96 90 Z" fill="#222"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">전기 절연테이프</text>
+<text x="178" y="84" font-size="12.5" fill="#666">날개 고정·마감용</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 2개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">절연테이프</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#7</text>
+</g>
+<g transform="translate(480,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="35" y="25" width="22" height="80" rx="6" fill="#e5e5e5" stroke="#888"/>
+<rect x="70" y="25" width="22" height="80" rx="6" fill="#e5e5e5" stroke="#888"/>
+<rect x="35" y="45" width="22" height="20" fill="#2a7bd4"/><rect x="70" y="45" width="22" height="20" fill="#d42a2a"/>
+<text x="46" y="88" font-size="11" text-anchor="middle">A</text><text x="81" y="88" font-size="11" text-anchor="middle">B</text></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">5분 경화 에폭시 접착제</text>
+<text x="178" y="84" font-size="12.5" fill="#666">니플·밸브·받침판 고정 (2액형)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~5,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 2개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">에폭시 본드, 5분 에폭시</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#8</text>
+</g>
+<g transform="translate(30,902)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><path d="M20 45 L95 45 L105 55 L95 65 L20 65 Z" fill="#3a9d3a"/>
+<path d="M45 65 L60 65 L55 110 L38 110 Z" fill="#2c7a2c"/>
+<rect x="105" y="52" width="16" height="6" fill="#888"/>
+<rect x="5" y="50" width="16" height="10" fill="#eee" stroke="#aaa"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">글루건 + 글루스틱</text>
+<text x="178" y="84" font-size="12.5" fill="#666">전자부품·어댑터 고정용</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000~5,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1세트</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">글루건</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#9</text>
+</g>
+<g transform="translate(480,902)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><path d="M20 30 L110 25 L105 80 Q85 95 65 85 Q40 100 25 85 Z" fill="#ff6a3d" stroke="#c4421b"/>
+<path d="M20 30 L110 25" stroke="#c4421b"/><path d="M40 30 L35 88 M60 28 L62 85 M85 27 L88 90" stroke="#e0552c" stroke-dasharray="3 3"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">립스탑 나일론 원단</text>
+<text x="178" y="84" font-size="12.5" fill="#666">낙하산 3개 분량 (헌 우산 천으로 대체 가능)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000~6,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1m</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">ripstop nylon fabric</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#10</text>
+</g>
+<g transform="translate(30,1092)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="35" y="30" width="60" height="10" rx="3" fill="#555"/><rect x="35" y="95" width="60" height="10" rx="3" fill="#555"/>
+<rect x="42" y="40" width="46" height="55" fill="#e8e8e8" stroke="#aaa"/>
+<line x1="42" y1="43" x2="88" y2="45" stroke="#bbb"/><line x1="42" y1="48" x2="88" y2="50" stroke="#bbb"/><line x1="42" y1="53" x2="88" y2="55" stroke="#bbb"/><line x1="42" y1="58" x2="88" y2="60" stroke="#bbb"/><line x1="42" y1="63" x2="88" y2="65" stroke="#bbb"/><line x1="42" y1="68" x2="88" y2="70" stroke="#bbb"/><line x1="42" y1="73" x2="88" y2="75" stroke="#bbb"/><line x1="42" y1="78" x2="88" y2="80" stroke="#bbb"/><line x1="42" y1="83" x2="88" y2="85" stroke="#bbb"/><line x1="42" y1="88" x2="88" y2="90" stroke="#bbb"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">연줄 / 합사 낚싯줄</text>
+<text x="178" y="84" font-size="12.5" fill="#666">낙하산 줄 (0.5~1mm)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">연줄, 합사</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#11</text>
+</g>
+<g transform="translate(480,1092)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><ellipse cx="50" cy="55" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(0 65 65)"/><ellipse cx="65" cy="55" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(25 65 65)"/><ellipse cx="80" cy="55" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(50 65 65)"/><ellipse cx="50" cy="73" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(75 65 65)"/><ellipse cx="65" cy="73" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(100 65 65)"/><ellipse cx="80" cy="73" rx="28" ry="12" fill="none" stroke="#e6b800" stroke-width="3" transform="rotate(125 65 65)"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">노란 고무줄 (고무밴드)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">분리 장치·해치를 당기는 스프링</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1봉지</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">고무밴드</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#12</text>
+</g>
+<g transform="translate(30,1282)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="25" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="23" y="100" width="10" height="10" fill="#222"/><rect x="37" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="35" y="100" width="10" height="10" fill="#222"/><rect x="49" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="47" y="100" width="10" height="10" fill="#222"/><rect x="61" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="59" y="100" width="10" height="10" fill="#222"/><rect x="73" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="71" y="100" width="10" height="10" fill="#222"/><rect x="85" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="83" y="100" width="10" height="10" fill="#222"/><rect x="97" y="20" width="6" height="88" rx="2" fill="#222"/><rect x="95" y="100" width="10" height="10" fill="#222"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">케이블타이 (소·중)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">부품 고정용</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1봉지</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">케이블타이</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#13</text>
+</g>
+<g transform="translate(480,1282)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="30" y="10" width="7" height="110" rx="3" fill="#2f8f2f"/><rect x="52" y="10" width="7" height="110" rx="3" fill="#2f8f2f"/><rect x="74" y="10" width="7" height="110" rx="3" fill="#2f8f2f"/><rect x="96" y="10" width="7" height="110" rx="3" fill="#2f8f2f"/></g>
+<rect x="178" y="16" width="57" height="22" rx="11" fill="#d6001c"/>
+<text x="206.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">다이소</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">원예용 지지대 1m</text>
+<text x="178" y="84" font-size="12.5" fill="#666">발사대 가이드 레일 (2~3개)</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">원예 지지대</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#14</text>
+</g>
+</svg>

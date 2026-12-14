@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1340" viewBox="0 0 940 1340" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif">
+<rect width="940" height="1340" fill="#f2f4f7"/>
+<rect width="940" height="64" fill="#fff"/>
+<rect x="30" y="14" width="880" height="36" rx="18" fill="#f1f3f5" stroke="#ddd"/>
+<circle cx="54" cy="32" r="8" fill="none" stroke="#888" stroke-width="2.5"/><line x1="60" y1="38" x2="66" y2="44" stroke="#888" stroke-width="2.5"/>
+<text x="76" y="37" font-size="14" fill="#555">물로켓 준비물 ③ 전자부품 (단 분리 · 낙하산)</text>
+<text x="30" y="100" font-size="22" font-weight="800" fill="#111">③ 전자부품 (단 분리 · 낙하산 사출)</text>
+<text x="30" y="126" font-size="12.5" fill="#888">※ 직접 그린 쇼핑 화면 예시입니다. 실제 스크린샷이 아니며, 가격은 2026년 12월 무렵 대략적인 시세(배송비 별도)라서 달라질 수 있어요.</text>
+<g transform="translate(30,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="22" y="38" width="86" height="54" rx="3" fill="#1b6fa8"/><circle cx="30" cy="45" r="1.5" fill="#f5d76e"/><circle cx="30" cy="85" r="1.5" fill="#f5d76e"/><circle cx="35" cy="45" r="1.5" fill="#f5d76e"/><circle cx="35" cy="85" r="1.5" fill="#f5d76e"/><circle cx="40" cy="45" r="1.5" fill="#f5d76e"/><circle cx="40" cy="85" r="1.5" fill="#f5d76e"/><circle cx="45" cy="45" r="1.5" fill="#f5d76e"/><circle cx="45" cy="85" r="1.5" fill="#f5d76e"/><circle cx="50" cy="45" r="1.5" fill="#f5d76e"/><circle cx="50" cy="85" r="1.5" fill="#f5d76e"/><circle cx="55" cy="45" r="1.5" fill="#f5d76e"/><circle cx="55" cy="85" r="1.5" fill="#f5d76e"/><circle cx="60" cy="45" r="1.5" fill="#f5d76e"/><circle cx="60" cy="85" r="1.5" fill="#f5d76e"/><circle cx="65" cy="45" r="1.5" fill="#f5d76e"/><circle cx="65" cy="85" r="1.5" fill="#f5d76e"/><circle cx="70" cy="45" r="1.5" fill="#f5d76e"/><circle cx="70" cy="85" r="1.5" fill="#f5d76e"/><circle cx="75" cy="45" r="1.5" fill="#f5d76e"/><circle cx="75" cy="85" r="1.5" fill="#f5d76e"/><circle cx="80" cy="45" r="1.5" fill="#f5d76e"/><circle cx="80" cy="85" r="1.5" fill="#f5d76e"/><circle cx="85" cy="45" r="1.5" fill="#f5d76e"/><circle cx="85" cy="85" r="1.5" fill="#f5d76e"/><circle cx="90" cy="45" r="1.5" fill="#f5d76e"/><circle cx="90" cy="85" r="1.5" fill="#f5d76e"/><circle cx="95" cy="45" r="1.5" fill="#f5d76e"/><circle cx="95" cy="85" r="1.5" fill="#f5d76e"/><circle cx="100" cy="45" r="1.5" fill="#f5d76e"/><circle cx="100" cy="85" r="1.5" fill="#f5d76e"/>
+<rect x="10" y="56" width="18" height="18" rx="2" fill="#bbb" stroke="#777"/>
+<rect x="55" y="57" width="18" height="16" fill="#222"/><text x="65" y="105" font-size="11" text-anchor="middle" fill="#333">Type-C</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">아두이노 나노 호환보드</text>
+<text x="178" y="84" font-size="12.5" fill="#666">Type-C, CH340 칩, 핀헤더 납땜됨</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">4,000~6,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개 (단마다 1개)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">arduino nano type-c ch340</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#23</text>
+</g>
+<g transform="translate(480,142)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="35.0" y="43.0" width="60" height="44" rx="3" fill="#1a6fb5"/>
+<rect x="56" y="51.0" width="18" height="14" fill="#222"/><circle cx="43.0" cy="81.0" r="2" fill="#f5d76e"/><circle cx="51.0" cy="81.0" r="2" fill="#f5d76e"/><circle cx="59.0" cy="81.0" r="2" fill="#f5d76e"/><circle cx="67.0" cy="81.0" r="2" fill="#f5d76e"/><circle cx="75.0" cy="81.0" r="2" fill="#f5d76e"/><circle cx="83.0" cy="81.0" r="2" fill="#f5d76e"/>
+<text x="65" y="103.0" font-size="11" text-anchor="middle" fill="#333">GY-521</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">MPU6050 가속도 센서 (GY-521)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">발사·연소 종료 감지</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,500~2,500원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">GY-521 MPU6050</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#24</text>
+</g>
+<g transform="translate(30,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="43.0" y="47.0" width="44" height="36" rx="3" fill="#6c3fb5"/>
+<rect x="56" y="55.0" width="18" height="14" fill="#bbb"/><circle cx="51.0" cy="77.0" r="2" fill="#f5d76e"/><circle cx="59.0" cy="77.0" r="2" fill="#f5d76e"/><circle cx="67.0" cy="77.0" r="2" fill="#f5d76e"/><circle cx="75.0" cy="77.0" r="2" fill="#f5d76e"/>
+<text x="65" y="99.0" font-size="11" text-anchor="middle" fill="#333">GY-BMP280</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">BMP280 기압(고도) 센서</text>
+<text x="178" y="84" font-size="12.5" fill="#666">최고점 감지, 낙하산 사출 타이밍</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">BMP280 module</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#25</text>
+</g>
+<g transform="translate(480,332)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="30" y="45" width="70" height="40" rx="3" fill="#2e6fd8"/>
+<rect x="22" y="55" width="86" height="6" fill="#2e6fd8"/>
+<circle cx="45" cy="45" r="9" fill="#fff" stroke="#aaa"/>
+<path d="M45 45 L45 22 L52 24 L49 45 Z" fill="#fff" stroke="#aaa"/>
+<path d="M100 75 C115 80 112 100 120 105" stroke="#c96" stroke-width="3" fill="none"/>
+<path d="M100 78 C113 85 108 102 118 110" stroke="#e33" stroke-width="3" fill="none"/>
+<text x="65" y="78" font-size="11" text-anchor="middle" fill="#fff">SG90</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">SG90 마이크로 서보</text>
+<text x="178" y="84" font-size="12.5" fill="#666">분리 핀·낙하산 해치 해제</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,500원 내외</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 6개 (1단2·2단2·3단1·여분1)</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">SG90 servo</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#26</text>
+</g>
+<g transform="translate(30,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="25" y="40" width="80" height="48" rx="6" fill="#c9ccd1" stroke="#999"/>
+<text x="65" y="62" font-size="11" text-anchor="middle" fill="#333">3.7V</text>
+<text x="65" y="78" font-size="11" text-anchor="middle" fill="#333">400mAh</text>
+<path d="M105 55 C118 55 118 40 125 38" stroke="#e33" stroke-width="3" fill="none"/>
+<path d="M105 70 C120 70 118 50 126 46" stroke="#222" stroke-width="3" fill="none"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">1S 리튬폴리머 배터리 3.7V</text>
+<text x="178" y="84" font-size="12.5" fill="#666">300~500mAh, 보호회로 포함</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">3,000~5,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">1S lipo 400mAh</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#27</text>
+</g>
+<g transform="translate(480,522)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="30" y="40" width="70" height="44" rx="3" fill="#1b5fa8"/>
+<rect x="34" y="54" width="14" height="14" fill="#bbb"/><rect x="58" y="52" width="16" height="16" fill="#222"/>
+<circle cx="88" cy="50" r="3" fill="#f5d76e"/><circle cx="88" cy="74" r="3" fill="#f5d76e"/>
+<text x="65" y="102" font-size="11" text-anchor="middle" fill="#333">TP4056 Type-C</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">TP4056 충전 모듈 (보호회로형)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">배터리 충전 + 과방전 보호</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~3,000원 (5개)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">TP4056 type-c protection</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#28</text>
+</g>
+<g transform="translate(30,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="30" y="40" width="70" height="44" rx="3" fill="#1a8a4a"/>
+<rect x="34" y="54" width="14" height="14" fill="#bbb"/><rect x="58" y="52" width="16" height="16" fill="#222"/>
+<circle cx="88" cy="50" r="3" fill="#f5d76e"/><circle cx="88" cy="74" r="3" fill="#f5d76e"/>
+<text x="65" y="102" font-size="11" text-anchor="middle" fill="#333">MT3608 승압</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">MT3608 승압 모듈</text>
+<text x="178" y="84" font-size="12.5" fill="#666">3.7V → 5V로 올려줌</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~3,000원 (5개)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">MT3608 boost</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#29</text>
+</g>
+<g transform="translate(480,712)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="35" y="50" width="60" height="26" rx="3" fill="#222"/><rect x="50" y="40" width="14" height="14" fill="#ddd" stroke="#888"/>
+<line x1="50" y1="76" x2="50" y2="100" stroke="#bbb" stroke-width="3"/><line x1="65" y1="76" x2="65" y2="100" stroke="#bbb" stroke-width="3"/><line x1="80" y1="76" x2="80" y2="100" stroke="#bbb" stroke-width="3"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">미니 슬라이드 스위치</text>
+<text x="178" y="84" font-size="12.5" fill="#666">전원 ON/OFF</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원 (10개)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">SS12D00 slide switch</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#30</text>
+</g>
+<g transform="translate(30,902)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><circle cx="65" cy="58" r="28" fill="#111"/><circle cx="65" cy="58" r="4" fill="#444"/>
+<line x1="58" y1="86" x2="58" y2="112" stroke="#bbb" stroke-width="3"/><line x1="72" y1="86" x2="72" y2="112" stroke="#bbb" stroke-width="3"/>
+<text x="80" y="40" font-size="12" fill="#e33">+</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">액티브 부저 5V</text>
+<text x="178" y="84" font-size="12.5" fill="#666">상태 알림 + 떨어진 로켓 찾기</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원 (5개)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">active buzzer 5v</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#31</text>
+</g>
+<g transform="translate(480,902)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="48" y="25" width="34" height="62" rx="5" fill="#2c3e9c"/><rect x="48" y="25" width="10" height="62" fill="#ddd" opacity=".7"/>
+<line x1="58" y1="87" x2="58" y2="115" stroke="#bbb" stroke-width="3"/><line x1="72" y1="87" x2="72" y2="108" stroke="#bbb" stroke-width="3"/>
+<text x="68" y="60" font-size="10" fill="#fff" text-anchor="middle">470µF</text></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">전해 콘덴서 470µF 10V 이상</text>
+<text x="178" y="84" font-size="12.5" fill="#666">서보 작동 시 전압 떨어짐 방지</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,000~2,000원 (세트)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3개</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">electrolytic capacitor 470uf</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#32</text>
+</g>
+<g transform="translate(30,1092)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><rect x="25" y="30" width="80" height="66" fill="#3a8f3a"/><circle cx="32" cy="38" r="1.4" fill="#c9a227"/><circle cx="39" cy="38" r="1.4" fill="#c9a227"/><circle cx="46" cy="38" r="1.4" fill="#c9a227"/><circle cx="53" cy="38" r="1.4" fill="#c9a227"/><circle cx="60" cy="38" r="1.4" fill="#c9a227"/><circle cx="67" cy="38" r="1.4" fill="#c9a227"/><circle cx="74" cy="38" r="1.4" fill="#c9a227"/><circle cx="81" cy="38" r="1.4" fill="#c9a227"/><circle cx="88" cy="38" r="1.4" fill="#c9a227"/><circle cx="95" cy="38" r="1.4" fill="#c9a227"/><circle cx="32" cy="45" r="1.4" fill="#c9a227"/><circle cx="39" cy="45" r="1.4" fill="#c9a227"/><circle cx="46" cy="45" r="1.4" fill="#c9a227"/><circle cx="53" cy="45" r="1.4" fill="#c9a227"/><circle cx="60" cy="45" r="1.4" fill="#c9a227"/><circle cx="67" cy="45" r="1.4" fill="#c9a227"/><circle cx="74" cy="45" r="1.4" fill="#c9a227"/><circle cx="81" cy="45" r="1.4" fill="#c9a227"/><circle cx="88" cy="45" r="1.4" fill="#c9a227"/><circle cx="95" cy="45" r="1.4" fill="#c9a227"/><circle cx="32" cy="52" r="1.4" fill="#c9a227"/><circle cx="39" cy="52" r="1.4" fill="#c9a227"/><circle cx="46" cy="52" r="1.4" fill="#c9a227"/><circle cx="53" cy="52" r="1.4" fill="#c9a227"/><circle cx="60" cy="52" r="1.4" fill="#c9a227"/><circle cx="67" cy="52" r="1.4" fill="#c9a227"/><circle cx="74" cy="52" r="1.4" fill="#c9a227"/><circle cx="81" cy="52" r="1.4" fill="#c9a227"/><circle cx="88" cy="52" r="1.4" fill="#c9a227"/><circle cx="95" cy="52" r="1.4" fill="#c9a227"/><circle cx="32" cy="59" r="1.4" fill="#c9a227"/><circle cx="39" cy="59" r="1.4" fill="#c9a227"/><circle cx="46" cy="59" r="1.4" fill="#c9a227"/><circle cx="53" cy="59" r="1.4" fill="#c9a227"/><circle cx="60" cy="59" r="1.4" fill="#c9a227"/><circle cx="67" cy="59" r="1.4" fill="#c9a227"/><circle cx="74" cy="59" r="1.4" fill="#c9a227"/><circle cx="81" cy="59" r="1.4" fill="#c9a227"/><circle cx="88" cy="59" r="1.4" fill="#c9a227"/><circle cx="95" cy="59" r="1.4" fill="#c9a227"/><circle cx="32" cy="66" r="1.4" fill="#c9a227"/><circle cx="39" cy="66" r="1.4" fill="#c9a227"/><circle cx="46" cy="66" r="1.4" fill="#c9a227"/><circle cx="53" cy="66" r="1.4" fill="#c9a227"/><circle cx="60" cy="66" r="1.4" fill="#c9a227"/><circle cx="67" cy="66" r="1.4" fill="#c9a227"/><circle cx="74" cy="66" r="1.4" fill="#c9a227"/><circle cx="81" cy="66" r="1.4" fill="#c9a227"/><circle cx="88" cy="66" r="1.4" fill="#c9a227"/><circle cx="95" cy="66" r="1.4" fill="#c9a227"/><circle cx="32" cy="73" r="1.4" fill="#c9a227"/><circle cx="39" cy="73" r="1.4" fill="#c9a227"/><circle cx="46" cy="73" r="1.4" fill="#c9a227"/><circle cx="53" cy="73" r="1.4" fill="#c9a227"/><circle cx="60" cy="73" r="1.4" fill="#c9a227"/><circle cx="67" cy="73" r="1.4" fill="#c9a227"/><circle cx="74" cy="73" r="1.4" fill="#c9a227"/><circle cx="81" cy="73" r="1.4" fill="#c9a227"/><circle cx="88" cy="73" r="1.4" fill="#c9a227"/><circle cx="95" cy="73" r="1.4" fill="#c9a227"/><circle cx="32" cy="80" r="1.4" fill="#c9a227"/><circle cx="39" cy="80" r="1.4" fill="#c9a227"/><circle cx="46" cy="80" r="1.4" fill="#c9a227"/><circle cx="53" cy="80" r="1.4" fill="#c9a227"/><circle cx="60" cy="80" r="1.4" fill="#c9a227"/><circle cx="67" cy="80" r="1.4" fill="#c9a227"/><circle cx="74" cy="80" r="1.4" fill="#c9a227"/><circle cx="81" cy="80" r="1.4" fill="#c9a227"/><circle cx="88" cy="80" r="1.4" fill="#c9a227"/><circle cx="95" cy="80" r="1.4" fill="#c9a227"/><circle cx="32" cy="87" r="1.4" fill="#c9a227"/><circle cx="39" cy="87" r="1.4" fill="#c9a227"/><circle cx="46" cy="87" r="1.4" fill="#c9a227"/><circle cx="53" cy="87" r="1.4" fill="#c9a227"/><circle cx="60" cy="87" r="1.4" fill="#c9a227"/><circle cx="67" cy="87" r="1.4" fill="#c9a227"/><circle cx="74" cy="87" r="1.4" fill="#c9a227"/><circle cx="81" cy="87" r="1.4" fill="#c9a227"/><circle cx="88" cy="87" r="1.4" fill="#c9a227"/><circle cx="95" cy="87" r="1.4" fill="#c9a227"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">만능기판 (5x7cm)</text>
+<text x="178" y="84" font-size="12.5" fill="#666">부품을 한 판에 모아 납땜</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">1,500~3,000원 (10장)</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 3장</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">perfboard 5x7</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#33</text>
+</g>
+<g transform="translate(480,1092)">
+<rect width="440" height="176" rx="12" fill="#fff" stroke="#e3e3e3"/>
+<rect x="14" y="14" width="148" height="148" rx="10" fill="#f6f7f9"/>
+<g transform="translate(23,23)"><path d="M20 30 C55 20 75 50 110 35" stroke="#e33" stroke-width="4" fill="none"/><path d="M20 43 C55 33 75 63 110 48" stroke="#222" stroke-width="4" fill="none"/><path d="M20 56 C55 46 75 76 110 61" stroke="#e90" stroke-width="4" fill="none"/><path d="M20 69 C55 59 75 89 110 74" stroke="#2a2" stroke-width="4" fill="none"/><path d="M20 82 C55 72 75 102 110 87" stroke="#26d" stroke-width="4" fill="none"/><path d="M20 95 C55 85 75 115 110 100" stroke="#a3c" stroke-width="4" fill="none"/></g>
+<rect x="178" y="16" width="109" height="22" rx="11" fill="#e62e04"/>
+<text x="232.5" y="31.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">알리익스프레스</text>
+<text x="178" y="62" font-size="16" font-weight="700" fill="#111">실리콘 전선 26AWG + 점퍼선</text>
+<text x="178" y="84" font-size="12.5" fill="#666">배선용</text>
+<text x="178" y="116" font-size="20" font-weight="800" fill="#ff3b30">2,000~4,000원</text>
+<text x="178" y="136" font-size="11.5" fill="#888">수량: 1세트</text>
+<rect x="178" y="143" width="248" height="22" rx="5" fill="#f1f3f5"/>
+<text x="186" y="158.5" font-size="12" fill="#333">검색어: <tspan font-weight="700">silicone wire 26awg</tspan></text>
+<text x="426" y="30" font-size="13" font-weight="800" fill="#bbb" text-anchor="end">#34</text>
+</g>
+</svg>

@@ -1,11 +1,13 @@
 {
- "at": "2026-12-15T09:50:06.755081+09:00",
+ "at": "2026-12-16T07:26:02.155559+09:00",
  "notes": [
+  "한국경제 RSS 실패 (HTTPError)",
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 204건"
+  "한국경제 RSS 227건"
  ],
  "debug": [
-  "hankyung items=204 sample=[(\"미래기금, '국채 조달금리' 웃도는 수익률 목표로\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OcERHeUV', '2026-12-13T09:19:32+00:00'), ('\"美 추가 긴축, 채권값에 이미 반영…지금은 5년물 투', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZZk5sSk5', '2026-12-13T09:26:31+00:00'), ('\"연말 코스닥, 코스피와 격차 좁힐 전망\"…로봇·반도체', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE01ZUNTRm1', '2026-12-13T23:04:54+00:00')]"
+  "RSS https://news.google.com/rss/search?hl=ko&gl=KR&ceid=KR:ko&q=site%3Ahankyung.com%20%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20OR%20%EB%82%98%EC%8A%A4%EB%8B%A5%20OR%20S%26P500%20when%3A2d: HTTP Error 429: Too Many Requests",
+  "hankyung items=227 sample=[('日국채 사들이는 외국인…장기금리 7개월 만에 최저', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yaHhQTnB', '2026-12-15T21:37:52+00:00'), ('\"연말 코스닥, 코스피와 격차 좁힐 전망\"…로봇·반도체', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE01ZUNTRm1', '2026-12-13T23:04:54+00:00'), (\"코스피 '6월 고점' 짚어내더니…'5천피'서 포착한 새\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE8tU3NTazh', '2026-12-14T02:21:45+00:00')]"
  ]
 }

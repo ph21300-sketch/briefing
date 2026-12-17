@@ -2,12 +2,12 @@
  "fed": {
   "lower": 4.0,
   "upper": 4.25,
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "lastChange": "2026-12-10",
   "lastChangeBp": 25,
   "yearLow": 3.75,
   "yearHigh": 4.25,
-  "yearAvg": 3.8171232876712327
+  "yearAvg": 3.8184931506849313
  },
  "nextFomc": {
   "start": "2027-01-26",
@@ -29,13 +29,13 @@
   "pceMonth": "2026-10"
  },
  "expect": {
-  "bp": 20.7,
+  "bp": 21.8,
   "likelyBp": 25,
-  "prob": 83,
-  "pre": 4.138,
-  "post": 4.345,
+  "prob": 87,
+  "pre": 4.142,
+  "post": 4.36,
   "meeting": "2027-01-27",
-  "at": "2026-12-17"
+  "at": "2026-12-18"
  },
  "jobs": {
   "month": "2026-11",

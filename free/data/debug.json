@@ -1,11 +1,11 @@
 {
- "at": "2026-12-17T06:49:07.353045+09:00",
+ "at": "2026-12-17T09:08:33.448968+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 254건"
+  "한국경제 RSS 253건"
  ],
  "debug": [
-  "hankyung items=254 sample=[('日국채 사들이는 외국인…장기금리 7개월 만에 최저', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yaHhQTnB', '2026-12-15T21:37:52+00:00'), ('국고채전문딜러', 'https://news.google.com/rss/articles/CBMiXEFVX3lxTE9tYy1qSjV', '2026-12-15T04:17:03+00:00'), ('금리 하락기 속 뉴턴의 제 3법칙', 'https://news.google.com/rss/articles/CBMilgFBVV95cUxOcUU1TDN', '2026-12-16T00:31:19+00:00')]"
+  "hankyung items=253 sample=[('日국채 사들이는 외국인…장기금리 7개월 만에 최저', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yaHhQTnB', '2026-12-15T21:37:52+00:00'), ('국고채전문딜러', 'https://news.google.com/rss/articles/CBMiXEFVX3lxTE9tYy1qSjV', '2026-12-15T04:17:03+00:00'), ('금리 하락기 속 뉴턴의 제 3법칙', 'https://news.google.com/rss/articles/CBMilgFBVV95cUxOcUU1TDN', '2026-12-16T00:31:19+00:00')]"
  ]
 }

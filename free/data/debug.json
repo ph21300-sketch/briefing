@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T06:47:18.266879+09:00",
+ "at": "2026-12-18T09:02:26.585036+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 228건"
+  "한국경제 RSS 221건"
  ],
  "debug": [
-  "hankyung items=228 sample=[('블랙록, 6년 만에 美 채권값 상승에 베팅', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UTJLS3F', '2026-12-17T09:05:39+00:00'), ('금리 하락기 속 뉴턴의 제 3법칙', 'https://news.google.com/rss/articles/CBMilgFBVV95cUxOcUU1TDN', '2026-12-16T00:31:19+00:00'), ('[다산칼럼] 국고채 담합 제재, 시장 파장도 살펴야', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE91ZjFUbko', '2026-12-17T08:45:25+00:00')]"
+  "hankyung items=221 sample=[('블랙록, 6년 만에 美 채권값 상승에 베팅', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UTJLS3F', '2026-12-17T09:05:39+00:00'), ('금리 하락기 속 뉴턴의 제 3법칙', 'https://news.google.com/rss/articles/CBMilgFBVV95cUxOcUU1TDN', '2026-12-16T00:31:19+00:00'), ('[다산칼럼] 국고채 담합 제재, 시장 파장도 살펴야', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE91ZjFUbko', '2026-12-17T08:45:25+00:00')]"
  ]
 }

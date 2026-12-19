@@ -1,11 +1,18 @@
 {
- "at": "2026-12-19T06:43:38.233816+09:00",
+ "at": "2026-12-19T09:05:33.112793+09:00",
  "notes": [
+  "기준금리: FRED 수집 실패, 이전 값 유지",
+  "근원 CPI: 수집 실패, 이전 값 유지",
+  "고용보고서: 수집 실패, 이전 값 유지",
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 201건"
+  "한국경제 RSS 190건"
  ],
  "debug": [
-  "hankyung items=201 sample=[('블랙록, 6년 만에 美 채권값 상승에 베팅', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UTJLS3F', '2026-12-17T09:05:39+00:00'), ('[다산칼럼] 국고채 담합 제재, 시장 파장도 살펴야', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE91ZjFUbko', '2026-12-17T08:45:25+00:00'), ('목표수익률 年４.2% 미래기금…국내외 주식에 6조원 투', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE13bFB0MDh', '2026-12-17T08:51:02+00:00')]"
+  "fed: FRED DFEDTARU: HTTP Error 403: Forbidden",
+  "cpi fred: FRED CPILFESL: HTTP Error 403: Forbidden",
+  "cpi: could not convert string to float: '-'",
+  "jobs: FRED PAYEMS: HTTP Error 403: Forbidden",
+  "hankyung items=190 sample=[('블랙록, 6년 만에 美 채권값 상승에 베팅', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UTJLS3F', '2026-12-17T09:05:39+00:00'), ('[다산칼럼] 국고채 담합 제재, 시장 파장도 살펴야', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE91ZjFUbko', '2026-12-17T08:45:25+00:00'), ('목표수익률 年４.2% 미래기금…국내외 주식에 6조원 투', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE13bFB0MDh', '2026-12-17T08:51:02+00:00')]"
  ]
 }

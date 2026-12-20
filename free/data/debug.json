@@ -1,18 +1,20 @@
 {
- "at": "2026-12-20T08:58:52.251112+09:00",
+ "at": "2026-12-21T06:55:07.257101+09:00",
  "notes": [
   "기준금리: FRED 수집 실패, 이전 값 유지",
   "근원 CPI: 수집 실패, 이전 값 유지",
   "고용보고서: 수집 실패, 이전 값 유지",
+  "국채 입찰: TreasuryDirect 수집 실패, 이전 값 사용",
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 116건"
+  "한국경제 RSS 89건"
  ],
  "debug": [
   "fed: FRED DFEDTARU: HTTP Error 403: Forbidden",
   "cpi fred: FRED CPILFESL: HTTP Error 403: Forbidden",
   "cpi: could not convert string to float: '-'",
   "jobs: FRED PAYEMS: HTTP Error 403: Forbidden",
-  "hankyung items=116 sample=[('정부, 39조 더 얹어 ‘201조 공룡 기금’ 출범…그', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE91bENBOEd', '2026-12-18T04:15:00+00:00'), (\"'자금난' 네오클라우드, AI 생태계 약한 고리 됐다\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1VT2QyZEk', '2026-12-18T08:52:59+00:00'), ('김채림 기자', 'https://news.google.com/rss/articles/CBMiYEFVX3lxTE13LUhrWGd', '2026-12-18T05:09:38+00:00')]"
+  "treasurydirect: <urlopen error [Errno 101] Network is unreachable>",
+  "hankyung items=89 sample=[('한경유레카', 'https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TdjVWcGt', '2026-12-20T12:05:05+00:00'), ('미국 증시 날았는데 코스피는 ‘찔끔’…이번 주 산타랠리', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE9jZUFfUEZ', '2026-12-20T06:26:00+00:00'), ('금값 34%나 폭락하자…한은, 13년 만에 결단 내렸다', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5JNWx4TTJ', '2026-12-20T07:00:02+00:00')]"
  ]
 }

@@ -2,12 +2,12 @@
  "fed": {
   "lower": 4.0,
   "upper": 4.25,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "lastChange": "2026-12-10",
   "lastChangeBp": 25,
   "yearLow": 3.75,
   "yearHigh": 4.25,
-  "yearAvg": 3.823972602739726
+  "yearAvg": 3.8253424657534247
  },
  "nextFomc": {
   "start": "2027-01-26",
@@ -35,7 +35,7 @@
   "pre": 4.143,
   "post": 4.35,
   "meeting": "2027-01-27",
-  "at": "2026-12-22"
+  "at": "2026-12-23"
  },
  "jobs": {
   "month": "2026-11",
@@ -64,6 +64,16 @@
  },
  "auctions": {
   "_list": [
+   {
+    "term": "20-Year",
+    "date": "2026-12-22",
+    "cusip": "912810UZ9",
+    "reopening": true,
+    "high": 5.44,
+    "btc": 2.8,
+    "indirect": 61.6,
+    "dealer": 6.3
+   },
    {
     "term": "10-Year",
     "date": "2026-12-08",
@@ -253,16 +263,6 @@
     "btc": 2.45,
     "indirect": 74.5,
     "dealer": 12.7
-   },
-   {
-    "term": "20-Year",
-    "date": "2026-02-18",
-    "cusip": "912810UT3",
-    "reopening": false,
-    "high": 4.664,
-    "btc": 2.36,
-    "indirect": 55.2,
-    "dealer": 17.6
    }
   ],
   "91282CRX1_2026-12-08": {
@@ -282,6 +282,11 @@
   },
   "912810UX4_2026-10-21": {
    "wi": 5.441,
+   "method": "재무부 20년 종가 + 10·30년 장중 변화로 추정",
+   "estimated": true
+  },
+  "912810UZ9_2026-12-22": {
+   "wi": 5.435,
    "method": "재무부 20년 종가 + 10·30년 장중 변화로 추정",
    "estimated": true
   }

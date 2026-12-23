@@ -1,11 +1,11 @@
 {
- "at": "2026-12-23T09:09:59.031859+09:00",
+ "at": "2026-12-24T06:47:42.565955+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 227건"
+  "한국경제 RSS 250건"
  ],
  "debug": [
-  "hankyung items=227 sample=[(\"美 고금리 충격파…제록스도 자금난에 '휘청'\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KcGUwMTV', '2026-12-21T08:57:58+00:00'), ('다시 고개 드는 AI주 강세론…월가, 일제히 랠리 베팅', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yYkhfalc', '2026-12-21T16:11:44+00:00'), (\"Fed '금리 점도표' 놓고 불붙은 존폐 논쟁\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE13XzRTc2d', '2026-12-22T08:36:00+00:00')]"
+  "hankyung items=250 sample=[('올해만 ‘15%’ 넘게 빠진 금값.... 美 국채 금리', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE5XNTdsTFJ', '2026-12-23T02:17:00+00:00'), (\"Fed '금리 점도표' 놓고 불붙은 존폐 논쟁\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE13XzRTc2d', '2026-12-22T08:36:00+00:00'), ('美 Fed 소통 방식 대수술 임박…불붙는 점도표 존폐 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE84SHZRRGp', '2026-12-22T06:50:10+00:00')]"
  ]
 }

@@ -1,11 +1,11 @@
 {
- "at": "2026-12-25T06:46:12.218691+09:00",
+ "at": "2026-12-25T09:11:10.224182+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 233건"
+  "한국경제 RSS 234건"
  ],
  "debug": [
-  "hankyung items=233 sample=[('올해만 ‘15%’ 넘게 빠진 금값.... 美 국채 금리', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE5XNTdsTFJ', '2026-12-23T02:17:00+00:00'), ('물가 상승세 둔화해도 긴축 이어질 전망…월가 \"Fed,', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBXdHZIOTJ', '2026-12-23T13:26:31+00:00'), ('\\'산타랠리\\' 너무 기대 말라…월가 \"다우의 개(Dog)', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rVmNkYkV', '2026-12-23T02:25:55+00:00')]"
+  "hankyung items=234 sample=[('올해만 ‘15%’ 넘게 빠진 금값.... 美 국채 금리', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE5XNTdsTFJ', '2026-12-23T02:17:00+00:00'), ('물가 상승세 둔화해도 긴축 이어질 전망…월가 \"Fed,', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBXdHZIOTJ', '2026-12-23T13:26:31+00:00'), ('\\'산타랠리\\' 너무 기대 말라…월가 \"다우의 개(Dog)', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rVmNkYkV', '2026-12-23T02:25:55+00:00')]"
  ]
 }

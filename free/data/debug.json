@@ -1,11 +1,11 @@
 {
- "at": "2026-12-26T06:44:37.288177+09:00",
+ "at": "2026-12-26T09:07:55.901242+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 219건"
+  "한국경제 RSS 213건"
  ],
  "debug": [
-  "hankyung items=219 sample=[(\"'개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5', '2026-12-25T04:37:29+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiW0FVX3lxTE9JV1NpUHh', '2026-12-24T06:41:45+00:00'), ('엔비디아, 지배구조 결함에 신용등급 강등 [ESG 뉴스', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nMEN2Yzd', '2026-12-24T01:34:23+00:00')]"
+  "hankyung items=213 sample=[(\"'개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5', '2026-12-25T04:37:29+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiW0FVX3lxTE9JV1NpUHh', '2026-12-24T06:41:45+00:00'), ('엔비디아, 지배구조 결함에 신용등급 강등 [ESG 뉴스', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nMEN2Yzd', '2026-12-24T01:34:23+00:00')]"
  ]
 }

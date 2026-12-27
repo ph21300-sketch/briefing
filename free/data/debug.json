@@ -1,11 +1,11 @@
 {
- "at": "2026-12-27T06:41:39.845355+09:00",
+ "at": "2026-12-27T09:03:51.429235+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 122건"
+  "한국경제 RSS 117건"
  ],
  "debug": [
-  "hankyung items=122 sample=[('2027년 경영 성과, 고금리·해킹 대응에 달렸다[한상', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE55dUhNQUx', '2026-12-26T08:22:00+00:00'), (\"'개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5', '2026-12-25T04:37:29+00:00'), ('이현주 기자', 'https://news.google.com/rss/articles/CBMiWEFVX3lxTE9QcDNySkF', '2021-01-28T09:50:13+00:00')]"
+  "hankyung items=117 sample=[('2027년 경영 성과, 고금리·해킹 대응에 달렸다[한상', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE55dUhNQUx', '2026-12-26T08:22:00+00:00'), (\"'개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조\", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5', '2026-12-25T04:37:29+00:00'), ('한경비즈니스', 'https://news.google.com/rss/articles/CBMiZEFVX3lxTE9CV1p3Rmp', '2025-06-16T06:13:29+00:00')]"
  ]
 }

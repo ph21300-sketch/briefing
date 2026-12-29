@@ -1,11 +1,11 @@
 {
- "at": "2026-12-28T09:09:06.479187+09:00",
+ "at": "2026-12-29T12:42:12.655213+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 104건"
+  "한국경제 RSS 200건"
  ],
  "debug": [
-  "hankyung items=104 sample=[('2027년 경영 성과, 고금리·해킹 대응에 달렸다[한상', 'https://news.google.com/rss/articles/CBMibEFVX3lxTE55dUhNQUx', '2026-12-26T08:22:00+00:00'), ('뉴욕·상하이 증시, FOMC 의사록…내년 1월 금리 올', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQVkRCUWN', '2026-12-27T08:21:41+00:00'), ('\"AI 투자 늘어도 줄어도 돈 번다\"…월가가 꼽은 내년', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9qYkszNHF', '2026-12-27T04:36:02+00:00')]"
+  "hankyung items=200 sample=[('같은 금리 인상, 다른 은행주 성적표…2016년엔 웃고', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE01WkVMQjJ', '2026-12-29T02:10:30+00:00'), ('245조 쏟아붓고도 엔저 못 막았다…美 쿠바 공격에 日', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBPTlFMdjJ', '2026-12-29T02:12:00+00:00'), ('한경유레카', 'https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PVlNXbk9', '2026-12-27T23:15:45+00:00')]"
  ]
 }

@@ -1,11 +1,12 @@
 {
- "at": "2026-12-31T12:52:03.879805+09:00",
+ "at": "2027-01-01T10:54:20.428609+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 262건"
+  "한국경제 RSS 248건"
  ],
  "debug": [
-  "hankyung items=262 sample=[('선거철 재정 확대 경쟁…국채시장 불안 키우나', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnYVh3bTd', '2026-12-30T03:54:51+00:00'), ('AI 규제·금리 상승에 일제 하락…반도체지수 1.94%', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpczlTSHN', '2026-12-29T22:15:49+00:00'), (\"S&P500 '데드크로스' 발생…美 국채 10년물 연 \", 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hWmdfc2N', '2026-12-29T21:24:11+00:00')]"
+  "par curve: HTTP Error 404: Not Found",
+  "hankyung items=248 sample=[('트럼프의 연말 기습에 인플레 비상…팔란티어, 2배 성장', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lMHpGRGs', '2026-12-31T15:36:22+00:00'), ('선거철 재정 확대 경쟁…국채시장 불안 키우나', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnYVh3bTd', '2026-12-30T03:54:51+00:00'), ('AI 신용위험·美금리상승 부담…엔캐리 트레이드 청산도 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjT00tTHV', '2026-12-31T07:42:01+00:00')]"
  ]
 }

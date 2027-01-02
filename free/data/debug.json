@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T13:00:12.936926+09:00",
+ "at": "2027-01-02T10:58:56.452851+09:00",
  "notes": [
   "메르의 블로그 RSS 50건",
   "경제뉴스 블로그 RSS 50건",
-  "한국경제 RSS 171건"
+  "한국경제 RSS 136건"
  ],
  "debug": [
   "par curve: HTTP Error 404: Not Found",
-  "hankyung items=171 sample=[('트럼프의 연말 기습에 인플레 비상…팔란티어, 2배 성장', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lMHpGRGs', '2026-12-31T15:36:22+00:00'), ('AI 신용위험·美금리상승 부담…엔캐리 트레이드 청산도 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjT00tTHV', '2026-12-31T07:42:01+00:00'), ('매파 색 더 드러낸 Fed 의사록…장기채 10거래일째 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xRWFOOEd', '2026-12-31T07:50:10+00:00')]"
+  "hankyung items=136 sample=[('새해부터 유가·구리값·금리 급등…트럼프發 인플레 공포 ', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9YUTZubU1', '2027-01-01T09:02:16+00:00'), ('트럼프의 연말 기습에 인플레 비상…팔란티어, 2배 성장', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lMHpGRGs', '2026-12-31T15:36:22+00:00'), ('주식 말고 어디에 투자할까…큰손들은 美 국채·금 찍었다', 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE54di1NbGo', '2027-01-01T22:29:04+00:00')]"
  ]
 }
